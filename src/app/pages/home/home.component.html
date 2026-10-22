@@ -1,0 +1,14 @@
+<p class="bg-red-500 text-white p-4">home works!</p>
+
+<div class="container mx-auto p-4">
+
+    <div class="grid grid-cols-4 grid-rows-1 gap-4">
+        <div *ngFor="let product of productsList | paginate: { itemsPerPage: itemsPerPage, currentPage: currentPage }">
+           <app-product-card [product]="product"></app-product-card>
+        </div>
+    </div>
+
+    <pagination-controls (pageChange)="currentPage = $event" previousLabel="Previous" nextLabel="Next"
+        class="mt-4 flex justify-center">
+    </pagination-controls>
+</div>

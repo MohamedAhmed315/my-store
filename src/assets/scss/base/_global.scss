@@ -1,0 +1,12 @@
+// Pagination styles
+.ngx-pagination {
+    display: flex;
+    gap: 0.5rem;
+
+    li {
+        &:not(.pagination-next):not(.pagination-previous) {
+            border-radius: 50%;
+            overflow: hidden;
+        }
+    }
+}
