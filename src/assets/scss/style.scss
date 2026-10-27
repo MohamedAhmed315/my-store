@@ -1,2 +1,12 @@
 @use "tailwindcss";
 @use 'base';
+
+:root {
+    --primary-color: #388bff;
+    --secondary-color: #55ff00;
+}
+
+@theme inline {
+    --color-primary: var(--primary-color);
+    --color-secondary: var(--secondary-color);
+}

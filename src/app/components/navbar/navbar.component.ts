@@ -2,18 +2,23 @@ import { Component, ElementRef, HostListener, inject } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
+import { TopOfferBarComponent } from '../top-offer-bar/top-offer-bar.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [TranslatePipe, CommonModule],
+  imports: [TranslatePipe, CommonModule, TopOfferBarComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
   isDropdownOpen = false;
+  isMobileMenuOpen = false;
   currentLang: string = 'en';
   activeCurrency: string = 'usd';
+  offerEndDate: Date = new Date('2027-12-31T23:59:59');
+  offerMessageEN: string = 'Limited time offer! Get 20% off on all products.';
+  offerMessageAR: string = 'عرض زمني محدود! احصل على خصم 20% على جميع المنتجات.';
 
   private currencyConverter = inject(CurrencyConverterService);
   private eRef = inject(ElementRef);
@@ -42,8 +47,6 @@ export class NavbarComponent {
     this.currencyConverter.changeCurrency(currency);
     this.isDropdownOpen = false;
     this.activeCurrency = currency;
-    console.log(this.activeCurrency);
-    
   }
 
   toggleDropdown() {

@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class ProductsService {
 
   constructor() { }
 
-  getProducts() {
-    return this.http.get(`${this.apiUrl}/products`);
+  getProducts():  Observable<[]> {
+    return this.http.get<[]>(`${this.apiUrl}/products`);
   }
 }

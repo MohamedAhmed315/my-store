@@ -1,15 +1,18 @@
 import { Component, Input } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
+import { Product } from '../../models/product.model';
+import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-product-card',
-  imports: [],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.scss'
 })
 export class ProductCardComponent {
-  @Input() product: any;
+  @Input() product: Product = {} as Product;
   selectedCurrency: string = 'usd';
   currentRate: number = 1;
   currencyIcon: string = "$"
@@ -61,5 +64,10 @@ export class ProductCardComponent {
       default:
         return `${converted.toFixed(2)}`;
     }
+  }
+
+  addToCart(product: Product) {
+    // Implement the logic to add the product to the cart
+    console.log(`Adding product ${product.title} to cart.`);
   }
 }

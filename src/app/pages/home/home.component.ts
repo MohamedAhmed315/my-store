@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
+import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-home',
@@ -13,9 +14,9 @@ import { ProductCardComponent } from '../../components/product-card/product-card
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-  productsList: any[] = [];
+  productsList: Product[] = [];
   currentPage: number = 1;
-  itemsPerPage: number = 8;
+  itemsPerPage: number = 12;
   private subscription = new Subscription();
 
   constructor(private productsService: ProductsService) { }

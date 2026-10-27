@@ -3,5 +3,13 @@
     "currency": "Currency",
     "usd": "US Dollar",
     "egp": "Egyptian Pound",
-    "sar": "Saudi Arabian Riyal"
+    "sar": "Saudi Arabian Riyal",
+    "s": "s",
+    "m": "m",
+    "h": "h",
+    "d": "d",
+    "add-to-cart": "Add to Cart",
+    "only": "Only",
+    "left": "left",
+    "reviews": "reviews"
 }
