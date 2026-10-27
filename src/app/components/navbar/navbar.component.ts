@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
@@ -9,6 +9,7 @@ import { TopOfferBarComponent } from '../top-offer-bar/top-offer-bar.component';
   standalone: true,
   imports: [TranslatePipe, CommonModule, TopOfferBarComponent],
   templateUrl: './navbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {

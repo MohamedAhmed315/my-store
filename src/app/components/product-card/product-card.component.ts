@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { Product } from '../../models/product.model';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-product-card',
   imports: [CommonModule, TranslatePipe],
   templateUrl: './product-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-card.component.scss'
 })
 export class ProductCardComponent {

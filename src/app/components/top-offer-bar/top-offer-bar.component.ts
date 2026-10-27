@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 
@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
   selector: 'app-top-offer-bar',
   imports: [TranslatePipe],
   templateUrl: './top-offer-bar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './top-offer-bar.component.scss'
 })
 export class TopOfferBarComponent {

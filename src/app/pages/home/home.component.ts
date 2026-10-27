@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ProductsService } from '../../services/products.service';
 import { Subscription } from 'rxjs';
 
@@ -11,6 +11,7 @@ import { Product } from '../../models/product.model';
   selector: 'app-home',
   imports: [NgxPaginationModule, ProductCardComponent],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
