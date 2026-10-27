@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ProductsService } from '../../services/products.service';
 import { Subscription } from 'rxjs';
-import { CommonModule } from '@angular/common';
+
 import { NgxPaginationModule } from 'ngx-pagination';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
@@ -9,7 +9,7 @@ import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, NgxPaginationModule, ProductCardComponent],
+  imports: [NgxPaginationModule, ProductCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
