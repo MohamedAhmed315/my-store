@@ -1,4 +1,13 @@
-import { Component, ChangeDetectionStrategy, ElementRef, QueryList, ViewChildren } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  ElementRef,
+  QueryList,
+  ViewChildren,
+  AfterViewInit,
+  OnDestroy,
+  OnInit
+} from '@angular/core';
 import { ProductsService } from '../../services/products.service';
 import { Subscription } from 'rxjs';
 import { NgxPaginationModule } from 'ngx-pagination';
@@ -18,7 +27,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren('swiperContainer') swiperContainers!: QueryList<ElementRef>;
 
   productsList: Product[] = [];
@@ -26,13 +35,15 @@ export class HomeComponent {
   fragrancesList: Product[] = [];
   currentPage: number = 1;
   itemsPerPage: number = 12;
-  private swiperInstances: Swiper[] = [];
+  currentLang: string = 'en';
+
   private subscription = new Subscription();
+  private swiperInstances: Swiper[] = [];
 
   swiperConfig = {
     modules: [Navigation, Pagination, Autoplay],
     slidesPerView: 1,
-    rewind: true,
+    spaceBetween: 30,
     autoplay: {
       delay: 3000,
       disableOnInteraction: true,
@@ -43,34 +54,26 @@ export class HomeComponent {
       dynamicBullets: true,
     },
     breakpoints: {
-      640: {
-        slidesPerView: 2,
-        spaceBetween: 20
-      },
-      768: {
-        slidesPerView: 3,
-        spaceBetween: 30
-      },
-      1024: {
-        slidesPerView: 3,
-        spaceBetween: 40
-      },
-      1280: {
-        slidesPerView: 5,
-        spaceBetween: 20
-      }
+      640: { slidesPerView: 2, spaceBetween: 20 },
+      768: { slidesPerView: 3, spaceBetween: 30 },
+      1024: { slidesPerView: 3, spaceBetween: 40 },
+      1280: { slidesPerView: 5, spaceBetween: 20 }
     }
   };
 
   constructor(
     private productsService: ProductsService,
-    private translateService: TranslateService
+    private translate: TranslateService
   ) { }
 
   ngOnInit() {
+    this.currentLang = this.translate.currentLang() || 'en';
+
+    // Detect language changes
     this.subscription.add(
-      this.translateService.onLangChange.subscribe(({ lang }) => {
-        this.updateSwiperDirection(lang === 'ar' ? 'rtl' : 'ltr');
+      this.translate.onLangChange.subscribe(e => {
+        this.currentLang = e.lang;
+        this.updateSwiperDirection(e.lang === 'ar' ? 'rtl' : 'ltr');
       })
     );
 
@@ -78,37 +81,49 @@ export class HomeComponent {
     this.subscription.add(
       this.productsService.getProducts().subscribe((response: any) => {
         this.productsList = response.products;
-        console.log(this.productsList);
       })
     );
 
-    // Get smartphones category
+    // Get smartphones
     this.subscription.add(
       this.productsService.getProductsByCategory('smartphones').subscribe((response: any) => {
-        this.smartphonesList = response.products.slice(0, 8); // Limit to 8 products for the carousel
+        this.smartphonesList = response.products.slice(0, 8);
       })
     );
 
-    // Get fragrances category
+    // Get fragrances
     this.subscription.add(
       this.productsService.getProductsByCategory('fragrances').subscribe((response: any) => {
-        this.fragrancesList = response.products.slice(0, 8); // Limit to 8 products for the carousel
+        this.fragrancesList = response.products.slice(0, 8);
       })
     );
   }
 
   ngAfterViewInit() {
-    this.swiperInstances = this.swiperContainers.map(
-      ({ nativeElement }) => new Swiper(nativeElement, this.swiperConfig)
-    );
+    this.swiperInstances = Array.from(
+      document.querySelectorAll<HTMLElement>('.swiper-container')
+    ).map(el => new Swiper(el, this.swiperConfig));
+    this.updateSwiperDirection(this.currentLang === 'ar' ? 'rtl' : 'ltr');
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
-    this.swiperInstances.forEach(swiper => swiper.destroy(true, true));
+    this.swiperInstances.forEach(s => s.destroy(true, true));
+    this.swiperInstances = [];
   }
 
-  private updateSwiperDirection(direction: 'rtl' | 'ltr') {
-    this.swiperInstances.forEach(swiper => swiper.changeLanguageDirection(direction));
+  private updateSwiperDirection(dir: 'rtl' | 'ltr'): void {
+    this.swiperInstances.forEach((swiper, i) => {
+      try {
+        swiper.changeLanguageDirection(dir);
+      } catch (err) {
+        swiper.destroy(true, true);
+        const el = document.querySelectorAll<HTMLElement>('.swiper-container')[i];
+        if (el) {
+          this.swiperInstances[i] = new Swiper(el, this.swiperConfig);
+          this.swiperInstances[i].changeLanguageDirection(dir);
+        }
+      }
+    });
   }
 }
