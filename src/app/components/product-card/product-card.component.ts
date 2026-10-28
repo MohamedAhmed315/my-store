@@ -9,7 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-product-card',
   imports: [CommonModule, TranslatePipe],
   templateUrl: './product-card.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './product-card.component.scss'
 })
 export class ProductCardComponent {

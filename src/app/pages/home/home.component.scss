@@ -1,0 +1,8 @@
+::ng-deep .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+::ng-deep .swiper-pagination {
+  bottom: -30px !important;
+}

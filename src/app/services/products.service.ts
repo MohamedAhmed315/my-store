@@ -11,7 +11,11 @@ export class ProductsService {
 
   constructor() { }
 
-  getProducts():  Observable<[]> {
+  getProducts(): Observable<[]> {
     return this.http.get<[]>(`${this.apiUrl}/products`);
+  }
+
+  getProductsByCategory(category: string): Observable<[]> {
+    return this.http.get<[]>(`${this.apiUrl}/products/category/${category}`);
   }
 }
