@@ -19,10 +19,11 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { HeroBannerComponent } from '../../components/hero-banner/hero-banner.component';
 
 @Component({
   selector: 'app-home',
-  imports: [NgxPaginationModule, ProductCardComponent, TranslatePipe],
+  imports: [NgxPaginationModule, ProductCardComponent, TranslatePipe, HeroBannerComponent],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './home.component.scss'
@@ -45,7 +46,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     slidesPerView: 1,
     spaceBetween: 30,
     autoplay: {
-      delay: 3000,
+      delay: 5000,
       disableOnInteraction: true,
     },
     pagination: {

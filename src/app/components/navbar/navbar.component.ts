@@ -18,8 +18,8 @@ export class NavbarComponent {
   currentLang: string = 'en';
   activeCurrency: string = 'usd';
   offerEndDate: Date = new Date('2027-12-31T23:59:59');
-  offerMessageEN: string = 'Limited time offer! Get 20% off on all products.';
-  offerMessageAR: string = 'عرض زمني محدود! احصل على خصم 20% على جميع المنتجات.';
+  offerMessageEN: string = 'Get 20% off on all products!';
+  offerMessageAR: string = 'احصل على خصم 20% على جميع المنتجات!';
 
   private currencyConverter = inject(CurrencyConverterService);
   private eRef = inject(ElementRef);

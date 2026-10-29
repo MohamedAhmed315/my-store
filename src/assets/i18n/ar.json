@@ -8,11 +8,20 @@
     "m": "د",
     "h": "س",
     "d": "ي",
+    "off": "",
+    "up-to": "خصم حتى",
+    "browse-categories": "تصفح الفئات",
+    "banner-text": "تسوق منتجاتك المفضلة من جميع الفئات واستمتع بخصومات حصرية - لا حاجة إلى رمز، يتم تطبيقها تلقائيًا عند الدفع.",
     "add-to-cart": "إضافة إلى السلة",
     "only": "فقط",
     "left": "متبقى",
     "reviews": "تقييمات",
     "beautyProducts": "منتجات الجمال",
     "smartphones": "الهواتف الذكية",
-    "fragrances": "العطور"
+    "fragrances": "العطور",
+    "limited-time-offer": "عرض لفترة محدودة",
+    "on-any-category": "على أي فئة",
+    "free-shipping": "شحن مجاني",
+    "easy-returns": "إرجاع سهل",
+    "secure-checkout": "دفع آمن"
 }

@@ -8,11 +8,20 @@
     "m": "m",
     "h": "h",
     "d": "d",
+    "off": "OFF",
+    "up-to": "Up to",
+    "browse-categories": "Browse Categories",
+    "banner-text": "Shop your favorites across every category and enjoy exclusive discounts — no code needed, applied automatically at checkout.",
     "add-to-cart": "Add to Cart",
     "only": "Only",
     "left": "left",
     "reviews": "reviews",
     "beautyProducts": "Beauty Products",
     "smartphones": "Smartphones",
-    "fragrances": "Fragrances"
+    "fragrances": "Fragrances",
+    "limited-time-offer": "Limited Time Offer",
+    "on-any-category": "on Any Category",
+    "free-shipping": "Free shipping",
+    "easy-returns": "Easy returns",
+    "secure-checkout": "Secure checkout"
 }

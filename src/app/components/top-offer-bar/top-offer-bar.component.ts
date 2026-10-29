@@ -1,4 +1,4 @@
-import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 
@@ -10,14 +10,16 @@ import { Subscription } from 'rxjs';
   styleUrl: './top-offer-bar.component.scss'
 })
 export class TopOfferBarComponent {
+
   @Input() offerEndDate: Date = new Date('2026-12-31T23:59:59');
-  @Input() offerMessageEN: string = 'Limited time offer! Get 20% off on all products.';
-  @Input() offerMessageAR: string = 'عرض زمني محدود! احصل على خصم 20% على جميع المنتجات.';
+  @Input() offerMessageEN: string = '';
+  @Input() offerMessageAR: string = '';
   days: number = 0;
   hours: number = 0;
   minutes: number = 0;
   seconds: number = 0;
   private translate = inject(TranslateService);
+  private parentElement = inject(ElementRef<HTMLElement>);
   private subscription = new Subscription();
   currentLang: string = 'en';
 
@@ -54,5 +56,9 @@ export class TopOfferBarComponent {
       this.minutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
       this.seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
     }
+  }
+
+  closeOfferBar() {
+    this.parentElement.nativeElement.remove();
   }
 }
