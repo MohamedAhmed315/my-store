@@ -2,7 +2,7 @@
   <app-top-offer-bar [offerEndDate]="offerEndDate" [offerMessageEN]="offerMessageEN"
     [offerMessageAR]="offerMessageAR"></app-top-offer-bar>
   <div class="relative flex flex-wrap gap-1 items-center justify-between mx-auto p-2 md:p-4">
-    <a href="#" class="flex gap-4 items-center space-x-3 rtl:space-x-reverse">
+    <a routerLink="/" class="flex gap-4 items-center space-x-3 rtl:space-x-reverse cursor-pointer">
       <img src="/assets/images/icons/logo.svg" class="h-7 mx-0" alt="Logo" />
       <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">My Store</span>
     </a>
@@ -10,7 +10,7 @@
       <ul
         class="flex gap-4 items-center justify-end md:justify-center font-medium rounded-base bg-neutral-secondary-soft rtl:space-x-reverse capitalize rounded-md">
         <li class="mx-0">
-          <a href="#" class="block rounded" aria-current="page">{{ 'home' | translate }}</a>
+          <a routerLink="/" class="block rounded cursor-pointer" aria-current="page">{{ 'home' | translate }}</a>
         </li>
         <li class="mx-0">
           <!-- Dropdown -->

@@ -1,46 +1,63 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import {
+  BehaviorSubject,
+  Observable,
+  catchError,
+  distinctUntilChanged,
+  map,
+  of,
+  shareReplay,
+  switchMap,
+} from 'rxjs';
+import { CurrencyState } from '../models/currency.model';
 
-export interface ExchangeRateResponse {
+interface ExchangeRateResponse {
   date: string;
   [baseCurrency: string]: any;
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CurrencyConverterService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies';
-  private selectedCurrencySource = new BehaviorSubject<string>('usd');
-  currentCurrency$ = this.selectedCurrencySource.asObservable();
+  private apiUrl =
+    'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies';
 
-  constructor() { }
+  private selectedCurrency = new BehaviorSubject<string>('usd');
+
+  readonly state$: Observable<CurrencyState> = this.selectedCurrency.pipe(
+    map((c) => c.toLowerCase()),
+    distinctUntilChanged(),
+    switchMap((currency) => {
+      if (currency === 'usd') {
+        return of<CurrencyState>({ currency, rate: 1, available: true });
+      }
+
+      return this.getRates('usd').pipe(
+        map((data) => {
+          const rate = data['usd']?.[currency];
+          if (typeof rate !== 'number' || !Number.isFinite(rate) || rate <= 0) {
+            throw new Error(`Rate not found for ${currency}`);
+          }
+          return { currency, rate, available: true } as CurrencyState;
+        }),
+        catchError((error) => {
+          console.error(`Unable to load exchange rate for ${currency}`, error);
+          return of<CurrencyState>({ currency, rate: 1, available: false });
+        })
+      );
+    }),
+    shareReplay({ bufferSize: 1, refCount: true })
+  );
 
   changeCurrency(currency: string) {
-    this.selectedCurrencySource.next(currency);
-  }
-  
-  getRates(baseCurrency: string): Observable<ExchangeRateResponse> {
-    const url = `${this.apiUrl}/${baseCurrency.toLowerCase()}.json`;
-    return this.http.get<ExchangeRateResponse>(url);
+    this.selectedCurrency.next(currency);
   }
 
-  convert(amount: number, from: string, to: string): Observable<number> {
-    return new Observable<number>((observer) => {
-      this.getRates(from).subscribe({
-        next: (data) => {
-          const rate = data[from.toLowerCase()]?.[to.toLowerCase()];
-          if (rate) {
-            observer.next(amount * rate);
-            observer.complete();
-          } else {
-            observer.error('Rate not found for ' + to);
-          }
-        },
-        error: (err) => observer.error(err)
-      });
-    });
+  private getRates(baseCurrency: string): Observable<ExchangeRateResponse> {
+    const url = `${this.apiUrl}/${baseCurrency.toLowerCase()}.json`;
+    return this.http.get<ExchangeRateResponse>(url);
   }
 }

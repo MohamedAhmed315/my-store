@@ -3,11 +3,12 @@ import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { TopOfferBarComponent } from '../top-offer-bar/top-offer-bar.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [TranslatePipe, CommonModule, TopOfferBarComponent],
+  imports: [TranslatePipe, CommonModule, TopOfferBarComponent, RouterLink],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'

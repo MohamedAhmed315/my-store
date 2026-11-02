@@ -23,5 +23,14 @@
     "on-any-category": "على أي فئة",
     "free-shipping": "شحن مجاني",
     "easy-returns": "إرجاع سهل",
-    "secure-checkout": "دفع آمن"
+    "secure-checkout": "دفع آمن",
+    "brand": "العلامة التجارية",
+    "availability": "التوفر",
+    "physicalSpecifications": "المواصفات الفيزيائية",
+    "width": "العرض",
+    "height": "الارتفاع",
+    "depth": "العمق",
+    "weight": "الوزن",
+    "gm": "غ",
+    "cm": "سم"
 }

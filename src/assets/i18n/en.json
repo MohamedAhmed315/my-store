@@ -23,5 +23,14 @@
     "on-any-category": "on Any Category",
     "free-shipping": "Free shipping",
     "easy-returns": "Easy returns",
-    "secure-checkout": "Secure checkout"
+    "secure-checkout": "Secure checkout",
+    "brand": "Brand",
+    "availability": "Availability",
+    "physicalSpecifications": "Physical Specifications",
+    "width": "Width",
+    "height": "Height",
+    "depth": "Depth",
+    "weight": "Weight",
+    "gm": "gm",
+    "cm": "cm"
 }

@@ -1,0 +1,76 @@
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+import Swiper from 'swiper';
+import { Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import { ProductsService } from '../../services/products.service';
+import { CurrencyConverterService } from '../../services/currency-converter.service';
+import { ConvertPricePipe } from '../../pipes/convert-price.pipe';
+import { signal } from '@angular/core';
+
+@Component({
+  selector: 'app-product-details',
+  standalone: true,
+  imports: [AsyncPipe, ConvertPricePipe, TranslatePipe, CommonModule],
+  templateUrl: './product-details.component.html',
+  styleUrl: './product-details.component.scss',
+})
+export class ProductDetailsComponent implements OnInit, OnDestroy {
+  private route = inject(ActivatedRoute);
+  private productsService = inject(ProductsService);
+  private translate = inject(TranslateService);
+  private subscription = new Subscription();
+  private swiper?: Swiper;
+  currentLang = 'en';
+  openAccordion = signal<string | null>(null);
+
+  currency$ = inject(CurrencyConverterService).state$;
+  product$ = this.productsService.getProductById(
+    this.route.snapshot.paramMap.get('id')!
+  );
+
+  @ViewChild('swiperEl')
+  set swiperEl(ref: ElementRef<HTMLElement> | undefined) {
+    this.swiper?.destroy(true, true);
+    this.swiper = undefined;
+
+    if (ref) {
+      const el = ref.nativeElement;
+      this.swiper = new Swiper(el, {
+        modules: [Pagination],
+        slidesPerView: 1,
+        spaceBetween: 30,
+        pagination: {
+          el: el.querySelector<HTMLElement>('.swiper-pagination')!,
+          clickable: true,
+          dynamicBullets: true,
+        },
+      });
+    }
+  }
+
+  ngOnInit() {
+    this.currentLang = this.translate.currentLang() || 'en';
+
+    this.subscription.add(
+      this.translate.onLangChange.subscribe((e) => {
+        this.currentLang = e.lang;
+        this.swiper?.changeLanguageDirection(e.lang === 'ar' ? 'rtl' : 'ltr');
+        this.swiper?.update();
+      })
+    );
+  }
+
+  toggle(section: string) {
+    this.openAccordion.update((current) => (current === section ? null : section));
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+    this.swiper?.destroy(true, true);
+  }
+}

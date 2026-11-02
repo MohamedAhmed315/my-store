@@ -2,6 +2,7 @@ export interface Product {
     id: number;
     title: string;
     thumbnail: string;
+    images: string[];
     price: number;
     discountPercentage: number;
     rating: number;
@@ -10,5 +11,14 @@ export interface Product {
     category?: string;
     availabilityStatus?: string;
     reviews?: any[];
+    shippingInformation? : string;
+    warrantyInformation? : string;
+    description?: string;
+    weight?: number;
+    dimensions?: {
+        width: number;
+        height: number;
+        depth: number;
+    };
 }
 

@@ -1,0 +1,101 @@
+@if (product$ | async; as product) {
+@let currency = currency$ | async;
+<div class="pt-36 px-4">
+    <!-- <h1>Product ID: {{ product.id }}</h1>
+    <p>Product Name: {{ product.title }}</p>
+    <p>Product Price: {{ product.price | convertPrice: currency }}</p>
+    @if (currency && !currency.available) {
+    <small>Exchange rate unavailable</small>
+    } -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Product Images -->
+        <div #swiperEl
+            class="swiper w-full h-[75vh] bg-gray-100 rounded-2xl border border-gray-300 shadow-md overflow-hidden"
+            [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+            <div class="swiper-wrapper">
+                @for (image of product.images; track image) {
+                <div class="swiper-slide p-4 relative w-full h-full flex items-center justify-center">
+                    <img [src]="image" [alt]="product.title" class="w-auto h-full m-auto" />
+                </div>
+                }
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="flex flex-col gap-2">
+            <div class="text-xs font-semibold bg-secondary w-fit py-0.5 px-2 rounded-lg capitalize">
+                {{ 'brand' | translate }}: {{ product.brand }}
+            </div>
+            <h1 class="text-4xl font-bold">{{ product.title }}</h1>
+
+            <div class="flex items-center gap-1 my-2">
+                <!-- Star Container -->
+                <div class="relative inline-flex">
+                    @for (star of [1,2,3,4,5]; track star) {
+                    @if ((product.rating) >= star) {
+                    <i class="bi bi-star-fill text-[#ffc107]"></i>
+                    } @else if ((product.rating) >= star - 0.5) {
+                    <i class="bi bi-star-half text-[#ffc107]"></i>
+                    } @else {
+                    <i class="bi bi-star text-[#ffc107]"></i>
+                    }
+                    }
+                </div>
+
+                <!-- The Numeric Rating -->
+                <span class="text-sm font-medium text-gray-500 ml-1 mt-0.5">{{ product.rating | number:'1.0-1'}} ({{
+                    product.reviews?.length || 0 }} {{ 'reviews' | translate }})</span>
+            </div>
+            <div class="flex items-center gap-4 mb-2">
+                <p class="text-lg">{{ product.price | convertPrice: currency }}</p>
+                @if (product.availabilityStatus == 'Low Stock') {
+                <span class="text-red-500 font-bold animate-bounce ">
+                    {{ 'only' | translate }} {{ product.stock }} {{ 'left' | translate }}
+                </span>
+                }
+            </div>
+            <p class="text-green-500 font-bold capitalize">{{ product.warrantyInformation }}</p>
+            <p class="text-gray-700 font-bold">{{ product.shippingInformation }}</p>
+            <p class="text-gray-700">{{ product.description }}</p>
+
+            <div>
+                <div class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200">
+                    <!-- Physical Specifications -->
+                    <div>
+                        <button type="button"
+                            class="flex w-full items-center justify-between p-4 text-left font-semibold cursor-pointer bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors duration-300"
+                            [attr.aria-expanded]="openAccordion() === 'specs'" (click)="toggle('specs')">
+                            {{ 'physicalSpecifications' | translate }}
+                            <svg class="size-5 transition-transform duration-300"
+                                [class.rotate-180]="openAccordion() === 'specs'" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path
+                                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" />
+                            </svg>
+                        </button>
+                        <div class="grid transition-[grid-template-rows] duration-300"
+                            [class]="openAccordion() === 'specs' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+                            <div class="overflow-hidden">
+                                <div class="px-4 py-4 text-gray-600">
+                                    <p>
+                                        <span class="font-semibold">{{ 'weight' | translate }}: </span>{{
+                                        product?.weight }} {{ 'gm' | translate }}
+                                    </p>
+                                    <p><span class="font-semibold">{{ 'width' | translate }}: </span>{{
+                                        product.dimensions?.width }} {{ 'cm' | translate }}</p>
+                                    <p><span class="font-semibold">{{ 'height' | translate }}: </span>{{
+                                        product.dimensions?.height }} {{ 'cm' | translate }}</p>
+                                    <p><span class="font-semibold">{{ 'depth' | translate }}: </span>{{
+                                        product.dimensions?.depth }} {{ 'cm' | translate }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}

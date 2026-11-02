@@ -1,9 +1,12 @@
 <div class="product-card bg-gray-100 p-4 h-full border border-gray-300 rounded-xl shadow-xl capitalize flex flex-col">
 
   <div class="relative">
-    <img [src]="product.thumbnail" [alt]="product.title"
-      class="w-full object-cover mb-4 rounded hover:scale-110 transition-transform duration-300" width="300"
-      height="300" loading="lazy">
+    <a [routerLink]="['/product', product.id]">
+      <img [src]="product.thumbnail" [alt]="product.title"
+        class="w-full object-cover mb-4 rounded hover:scale-110 transition-transform duration-300" width="300"
+        height="300" loading="lazy">
+    </a>
+
     <i class="bi bi-heart text-2xl absolute top-2 right-2 text-gray-400 hover:text-red-500 cursor-pointer"></i>
   </div>
 
@@ -32,7 +35,7 @@
 
   <div class="flex flex-col justify-between">
     <div class="flex justify-between items-center mb-2">
-      {{ getConvertedPrice(product.price) }}
+      {{ product.price | convertPrice: (currency$ | async) }}
       @if (product.availabilityStatus == 'Low Stock') {
       <span class="text-red-500 font-bold animate-bounce ">
         {{ 'only' | translate }} {{ product.stock }} {{ 'left' | translate }}
