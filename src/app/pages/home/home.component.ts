@@ -15,9 +15,6 @@ import { ProductCardComponent } from '../../components/product-card/product-card
 import { Product } from '../../models/product.model';
 import Swiper from 'swiper';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { HeroBannerComponent } from '../../components/hero-banner/hero-banner.component';
 

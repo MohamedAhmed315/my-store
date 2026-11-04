@@ -1,6 +1,7 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { LanguageService } from './services/language-service.service';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +12,7 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 })
 export class AppComponent {
   title = 'my-store';
+
+  private languageService = inject(LanguageService);
+  constructor() { this.languageService.init(); }
 }

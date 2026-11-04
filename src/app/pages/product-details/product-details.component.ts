@@ -5,12 +5,12 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import Swiper from 'swiper';
 import { Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
 import { ProductsService } from '../../services/products.service';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { ConvertPricePipe } from '../../pipes/convert-price.pipe';
 import { signal } from '@angular/core';
+import { ToastrService } from 'ngx-toastr';
+import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-product-details',
@@ -27,6 +27,7 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   private swiper?: Swiper;
   currentLang = 'en';
   openAccordion = signal<string | null>(null);
+  toastr = inject(ToastrService);
 
   currency$ = inject(CurrencyConverterService).state$;
   product$ = this.productsService.getProductById(
@@ -67,6 +68,23 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
 
   toggle(section: string) {
     this.openAccordion.update((current) => (current === section ? null : section));
+  }
+
+  addToCart(product: Product) {
+    console.log(`Adding product ${product.title} to cart.`);
+    this.showSuccessToast(product.title);
+  }
+
+  showSuccessToast(productTitle: string) {
+    this.toastr.success(
+      this.currentLang === 'ar' ?
+        `المنتج ${productTitle} تمت إضافته إلى السلة بنجاح!` :
+        `Product ${productTitle} added to cart successfully!`, '',
+      {
+        timeOut: 3000,
+        positionClass: this.currentLang === 'ar' ? 'toast-top-right' : 'toast-top-left',
+        closeButton: true,
+      });
   }
 
   ngOnDestroy() {

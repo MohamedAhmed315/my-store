@@ -23,12 +23,6 @@ export class TopOfferBarComponent {
   private subscription = new Subscription();
   currentLang: string = 'en';
 
-  constructor() {
-    const browserLang = this.translate.getBrowserLang() || 'en';
-    this.translate.use(browserLang);
-    this.currentLang = browserLang;
-  }
-
   ngOnInit() {
     this.subscription.add(
       this.translate.onLangChange.subscribe(e => {

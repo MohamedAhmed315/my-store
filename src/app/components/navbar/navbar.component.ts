@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { TopOfferBarComponent } from '../top-offer-bar/top-offer-bar.component';
 import { RouterLink } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { LanguageService } from '../../services/language-service.service';
 
 @Component({
   selector: 'app-navbar',
@@ -16,7 +18,7 @@ import { RouterLink } from '@angular/router';
 export class NavbarComponent {
   isDropdownOpen = false;
   isMobileMenuOpen = false;
-  currentLang: string = 'en';
+  // currentLang: string = 'en';
   activeCurrency: string = 'usd';
   offerEndDate: Date = new Date('2027-12-31T23:59:59');
   offerMessageEN: string = 'Get 20% off on all products!';
@@ -25,30 +27,22 @@ export class NavbarComponent {
   private currencyConverter = inject(CurrencyConverterService);
   private eRef = inject(ElementRef);
   private translate = inject(TranslateService);
+  toastr = inject(ToastrService);
+  private languageService = inject(LanguageService);
 
-  constructor() {
-    const browserLang = this.translate.getBrowserLang() || 'en';
-    this.translate.use(browserLang);
-    this.currentLang = browserLang;
-    this.updateDirection(browserLang);
+  get currentLang() {
+    return this.languageService.lang();
   }
 
   switchLanguage(lang: string) {
-    this.translate.use(lang);
-    this.currentLang = lang;
-    this.updateDirection(lang);
-  }
-
-  private updateDirection(lang: string) {
-    const dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.setAttribute('dir', dir);
-    document.documentElement.setAttribute('lang', lang);
+    this.languageService.set(lang);
   }
 
   selectCurrency(currency: string) {
     this.currencyConverter.changeCurrency(currency);
     this.isDropdownOpen = false;
     this.activeCurrency = currency;
+    this.showSuccessToast();
   }
 
   toggleDropdown() {
@@ -61,5 +55,19 @@ export class NavbarComponent {
     if (!this.eRef.nativeElement.contains(event.target)) {
       this.isDropdownOpen = false;
     }
+  }
+
+  showSuccessToast() {
+    const currencyName = this.translate.instant(this.activeCurrency);
+
+    this.toastr.success(
+      this.currentLang === 'ar' ?
+        `تم تغيير العملة إلى ${currencyName} بنجاح!` :
+        `Currency changed to ${currencyName} successfully!`, '',
+      {
+        timeOut: 3000,
+        positionClass: this.currentLang === 'ar' ? 'toast-top-right' : 'toast-top-left',
+        closeButton: true,
+      });
   }
 }

@@ -1,13 +1,6 @@
 @if (product$ | async; as product) {
 @let currency = currency$ | async;
 <div class="pt-36 px-4">
-    <!-- <h1>Product ID: {{ product.id }}</h1>
-    <p>Product Name: {{ product.title }}</p>
-    <p>Product Price: {{ product.price | convertPrice: currency }}</p>
-    @if (currency && !currency.available) {
-    <small>Exchange rate unavailable</small>
-    } -->
-
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Product Images -->
         <div #swiperEl
@@ -60,42 +53,72 @@
             <p class="text-gray-700 font-bold">{{ product.shippingInformation }}</p>
             <p class="text-gray-700">{{ product.description }}</p>
 
-            <div>
-                <div class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200">
-                    <!-- Physical Specifications -->
-                    <div>
-                        <button type="button"
-                            class="flex w-full items-center justify-between p-4 text-left font-semibold cursor-pointer bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors duration-300"
-                            [attr.aria-expanded]="openAccordion() === 'specs'" (click)="toggle('specs')">
-                            {{ 'physicalSpecifications' | translate }}
-                            <svg class="size-5 transition-transform duration-300"
-                                [class.rotate-180]="openAccordion() === 'specs'" viewBox="0 0 20 20"
-                                fill="currentColor">
-                                <path
-                                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" />
-                            </svg>
-                        </button>
-                        <div class="grid transition-[grid-template-rows] duration-300"
-                            [class]="openAccordion() === 'specs' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
-                            <div class="overflow-hidden">
-                                <div class="px-4 py-4 text-gray-600">
-                                    <p>
-                                        <span class="font-semibold">{{ 'weight' | translate }}: </span>{{
-                                        product?.weight }} {{ 'gm' | translate }}
-                                    </p>
-                                    <p><span class="font-semibold">{{ 'width' | translate }}: </span>{{
-                                        product.dimensions?.width }} {{ 'cm' | translate }}</p>
-                                    <p><span class="font-semibold">{{ 'height' | translate }}: </span>{{
-                                        product.dimensions?.height }} {{ 'cm' | translate }}</p>
-                                    <p><span class="font-semibold">{{ 'depth' | translate }}: </span>{{
-                                        product.dimensions?.depth }} {{ 'cm' | translate }}</p>
-                                </div>
+
+            <div class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200">
+                <!-- Physical Specifications -->
+                <div>
+                    <button type="button"
+                        class="flex w-full items-center justify-between p-4 text-left font-semibold cursor-pointer bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors duration-300"
+                        [attr.aria-expanded]="openAccordion() === 'specs'" (click)="toggle('specs')">
+                        {{ 'physicalSpecifications' | translate }}
+                        <svg class="size-5 transition-transform duration-300"
+                            [class.rotate-180]="openAccordion() === 'specs'" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" />
+                        </svg>
+                    </button>
+                    <div class="grid transition-[grid-template-rows] duration-300"
+                        [class]="openAccordion() === 'specs' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+                        <div class="overflow-hidden">
+                            <div class="px-4 py-4 text-gray-600">
+                                <p>
+                                    <span class="font-semibold">{{ 'weight' | translate }}: </span>{{
+                                    product?.weight }} {{ 'gm' | translate }}
+                                </p>
+                                <p><span class="font-semibold">{{ 'width' | translate }}: </span>{{
+                                    product.dimensions?.width }} {{ 'cm' | translate }}</p>
+                                <p><span class="font-semibold">{{ 'height' | translate }}: </span>{{
+                                    product.dimensions?.height }} {{ 'cm' | translate }}</p>
+                                <p><span class="font-semibold">{{ 'depth' | translate }}: </span>{{
+                                    product.dimensions?.depth }} {{ 'cm' | translate }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <button (click)="addToCart(product)"
+                class="mt-4 w-full lg:w-1/2 bg-primary w-full text-white py-2 px-4 rounded-lg hover:bg-secondary cursor-pointer shadow-xl transition-colors duration-300">
+                {{ 'add-to-cart' | translate }}
+            </button>
         </div>
     </div>
+</div>
+
+<!-- Product reviews -->
+<div class="px-4 py-8">
+    <h1 class="text-2xl font-bold mb-4 capitalize">{{ 'product-reviews' | translate }}</h1>
+    @for (review of product.reviews; track review) {
+    <div class="review-item mb-4 p-4 border border-gray-200 rounded-lg shadow-sm">
+        <div class="flex gap-2 items-center mb-1">
+            <p class="reviewer-name"> {{ review.reviewerName }} </p>
+            <div class="review-rating">
+                @for (star of [1,2,3,4,5]; track star) {
+                @if (review.rating >= star) {
+                <i class="bi bi-star-fill text-[#ffc107]"></i>
+                } @else if (review.rating >= star - 0.5) {
+                <i class="bi bi-star-half text-[#ffc107]"></i>
+                } @else {
+                <i class="bi bi-star text-[#ffc107]"></i>
+                }
+                }
+            </div>
+        </div>
+
+        <span class="text-sm text-gray-500">{{ review.date | date:'mediumDate' }}</span>
+
+        <p class="review-comment"> {{ review.comment }} </p>
+    </div>
+    }
 </div>
 }

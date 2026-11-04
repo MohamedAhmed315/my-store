@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Product } from '../../models/product.model';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
 import { ConvertPricePipe } from '../../pipes/convert-price.pipe';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-product-card',
@@ -15,10 +16,24 @@ import { ConvertPricePipe } from '../../pipes/convert-price.pipe';
 })
 export class ProductCardComponent {
   @Input() product: Product = {} as Product;
-
+  toastr = inject(ToastrService);
   currency$ = inject(CurrencyConverterService).state$;
+  currentLang: string = 'en';
 
   addToCart(product: Product) {
     console.log(`Adding product ${product.title} to cart.`);
+    this.showSuccessToast();
+  }
+
+  showSuccessToast() {
+    this.toastr.success(
+      this.currentLang === 'ar' ?
+        `المنتج ${this.product.id} تمت إضافته إلى السلة بنجاح!` :
+        `Product ${this.product.id} added to cart successfully!`, '',
+      {
+        timeOut: 3000,
+        positionClass: this.currentLang === 'ar' ? 'toast-top-right' : 'toast-top-left',
+        closeButton: true,
+      });
   }
 }

@@ -5,6 +5,7 @@ import { provideClientHydration, withEventReplay, withNoIncrementalHydration } f
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -12,6 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     provideHttpClient(withXhr()),
+    provideToastr(),
 
     provideTranslateService({
       loader: provideTranslateHttpLoader({
