@@ -34,7 +34,7 @@
   </div>
 
   <div class="flex flex-col justify-between">
-    <div class="flex justify-between items-center mb-2">
+    <div class="flex justify-between rtl:flex-row-reverse items-center mb-2" style="direction: ltr;">
       {{ product.price | convertPrice: (currency$ | async) }}
       @if (product.availabilityStatus == 'Low Stock') {
       <span class="text-red-500 font-bold animate-bounce ">

@@ -18,7 +18,6 @@ import { LanguageService } from '../../services/language-service.service';
 export class NavbarComponent {
   isDropdownOpen = false;
   isMobileMenuOpen = false;
-  // currentLang: string = 'en';
   activeCurrency: string = 'usd';
   offerEndDate: Date = new Date('2027-12-31T23:59:59');
   offerMessageEN: string = 'Get 20% off on all products!';
