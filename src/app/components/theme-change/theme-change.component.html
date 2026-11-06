@@ -1,0 +1,10 @@
+<div class="flex flex-wrap items-center justify-center gap-12">
+    <button class="cursor-pointer" (click)="toggleTheme()">
+        @if (!isDarkTheme) {
+        <i class="bi bi-moon text-black dark:text-white font-bold"></i>
+        }
+        @if (isDarkTheme) {
+        <i class="bi bi-sun text-black dark:text-white font-bold"></i>
+        }
+    </button>
+</div>

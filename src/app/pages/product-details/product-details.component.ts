@@ -87,6 +87,11 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
       });
   }
 
+  scrollToReviews(event: Event) {
+    event.preventDefault();
+    document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   ngOnDestroy() {
     this.subscription.unsubscribe();
     this.swiper?.destroy(true, true);

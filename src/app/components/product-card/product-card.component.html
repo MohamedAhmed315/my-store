@@ -1,5 +1,4 @@
-<div class="product-card bg-gray-100 p-4 h-full border border-gray-300 rounded-xl shadow-xl capitalize flex flex-col">
-
+<div class="product-card bg-gray-100 p-4 h-full border border-gray-300 rounded-xl shadow-xl capitalize flex flex-col dark:bg-gray-700 dark:border-gray-600 dark:text-white">
   <div class="relative">
     <a [routerLink]="['/product', product.id]">
       <img [src]="product.thumbnail" [alt]="product.title"
@@ -10,8 +9,10 @@
     <i class="bi bi-heart text-2xl absolute top-2 right-2 text-gray-400 hover:text-red-500 cursor-pointer"></i>
   </div>
 
-  <div class="text-xs font-semibold bg-secondary w-fit py-0.5 px-2 rounded-lg">{{ product.category }}</div>
+  <!-- Category -->
+  <div class="text-xs font-semibold bg-secondary text-white w-fit mb-2 py-0.5 px-2 rounded-lg dark:bg-gray-500">{{ product.category }}</div>
 
+  <!-- Title -->
   <div class="flex-grow">{{ product.title }}</div>
 
   <div class="flex items-center gap-1 my-2">
@@ -29,7 +30,7 @@
     </div>
 
     <!-- The Numeric Rating -->
-    <span class="text-sm font-medium text-gray-500 ml-1 mt-0.5">{{ product.rating | number:'1.0-1'}} ({{
+    <span class="text-sm font-medium text-gray-500 ml-1 mt-0.5 dark:text-gray-300">{{ product.rating | number:'1.0-1'}} ({{
       product.reviews?.length || 0 }} {{ 'reviews' | translate }})</span>
   </div>
 

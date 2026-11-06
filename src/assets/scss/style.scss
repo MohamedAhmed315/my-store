@@ -3,10 +3,12 @@
 
 :root {
     --primary-color: #724c9c;
-    --secondary-color: #C7D3D4;
+    --secondary-color: #4a5565;
 }
 
 @theme inline {
     --color-primary: var(--primary-color);
     --color-secondary: var(--secondary-color);
 }
+
+@custom-variant dark (&:where(.dark, .dark *));

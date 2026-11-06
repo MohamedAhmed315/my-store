@@ -1,14 +1,14 @@
-<nav class="bg-neutral-primary w-full z-20 top-0 start-0 border-default fixed bg-white shadow-md">
+<nav class="w-full z-20 top-0 start-0 fixed bg-white shadow-md dark:bg-gray-700 dark:border-gray-400 dark:border-b">
   <app-top-offer-bar [offerEndDate]="offerEndDate" [offerMessageEN]="offerMessageEN"
     [offerMessageAR]="offerMessageAR"></app-top-offer-bar>
   <div class="relative flex flex-wrap gap-1 items-center justify-between mx-auto p-2 md:p-4">
     <a routerLink="/" class="flex gap-4 items-center space-x-3 rtl:space-x-reverse cursor-pointer">
       <img src="/assets/images/icons/logo.svg" class="h-7 mx-0" alt="Logo" />
-      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">My Store</span>
+      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap dark:text-white">My Store</span>
     </a>
     <div class="w-full block top-full end-0 bg-white sm:relative md:block md:w-auto">
       <ul
-        class="flex gap-4 items-center justify-end md:justify-center font-medium rounded-base bg-neutral-secondary-soft rtl:space-x-reverse capitalize rounded-md">
+        class="flex gap-4 items-center justify-end md:justify-center font-medium rounded-base bg-neutral-secondary-soft rtl:space-x-reverse capitalize dark:bg-gray-700 dark:text-white dark:border-gray-700">
         <li class="mx-0">
           <a routerLink="/" class="block rounded cursor-pointer" aria-current="page">{{ 'home' | translate }}</a>
         </li>
@@ -25,22 +25,22 @@
 
             <div [class.opacity-100]="isDropdownOpen" [class.visible]="isDropdownOpen"
               [class.opacity-0]="!isDropdownOpen" [class.invisible]="!isDropdownOpen"
-              class="absolute end-2 mt-2 w-auto bg-white border border-gray-500 rounded-md shadow-lg transition-all duration-200 z-50 rounded-3xl overflow-hidden">
+              class="absolute end-2 mt-2 w-auto bg-white border border-gray-500 rounded-md shadow-lg transition-all duration-200 z-50 rounded-3xl overflow-hidden dark:bg-gray-700 dark:border-gray-700 dark:text-white">
               <div>
                 <a (click)="selectCurrency('usd')"
-                  class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-green-100 hover:text-gray-900 cursor-pointer"
+                  class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-green-100 hover:text-gray-900 cursor-pointer dark:hover:bg-gray-600 dark:hover:text-white dark:text-white"
                   [ngClass]="activeCurrency == 'usd'? 'text-white! bg-primary!' : ''">
                   <img class="w-6" src="assets/images/icons/us.svg" alt="usa">
                   {{ 'usd' | translate}}
                 </a>
                 <a (click)="selectCurrency('egp')"
-                  class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-green-100 hover:text-gray-900 cursor-pointer"
+                  class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-green-100 hover:text-gray-900 cursor-pointer dark:hover:bg-gray-600 dark:hover:text-white dark:text-white"
                   [ngClass]="activeCurrency == 'egp'? 'text-white! bg-primary!' : ''">
                   <img class="w-6" src="assets/images/icons/eg.svg" alt="eg">
                   {{ 'egp' | translate}}
                 </a>
                 <a (click)="selectCurrency('sar')"
-                  class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-green-100 hover:text-gray-900 cursor-pointer"
+                  class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-green-100 hover:text-gray-900 cursor-pointer dark:hover:bg-gray-600 dark:hover:text-white dark:text-white"
                   [ngClass]="activeCurrency == 'sar'? 'text-white! bg-primary!' : ''">
                   <img class="w-6" src="assets/images/icons/sa.svg" alt="sa">
                   {{ 'sar' | translate}}
@@ -70,6 +70,9 @@
             <span style="font-family: 'Cairo', sans-serif;">عربي</span>
           </button>
           }
+        </li>
+        <li>
+          <app-theme-change></app-theme-change>
         </li>
       </ul>
     </div>

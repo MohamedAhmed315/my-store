@@ -6,11 +6,12 @@ import { TopOfferBarComponent } from '../top-offer-bar/top-offer-bar.component';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
+import { ThemeChangeComponent } from '../theme-change/theme-change.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [TranslatePipe, CommonModule, TopOfferBarComponent, RouterLink],
+  imports: [TranslatePipe, CommonModule, TopOfferBarComponent, RouterLink, ThemeChangeComponent],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'

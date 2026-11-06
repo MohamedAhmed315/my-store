@@ -4,12 +4,12 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Product Images -->
         <div #swiperEl
-            class="swiper w-full h-[75vh] bg-gray-100 rounded-2xl border border-gray-300 shadow-md overflow-hidden"
+            class="swiper w-full h-[75vh] bg-gray-100 rounded-2xl border border-gray-300 shadow-md overflow-hidden dark:bg-gray-700 dark:border-gray-600 dark:shadow-gray-700"
             [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
             <div class="swiper-wrapper">
                 @for (image of product.images; track image) {
-                <div class="swiper-slide p-4 relative w-full h-full flex items-center justify-center">
-                    <img [src]="image" [alt]="product.title" class="w-auto h-full m-auto" />
+                <div class="swiper-slide p-4 relative w-full h-full flex! items-center justify-center">
+                    <img [src]="image" [alt]="product.title" class="w-auto h-auto md:h-full m-auto " />
                 </div>
                 }
             </div>
@@ -18,7 +18,7 @@
 
         <!-- Product Details -->
         <div class="flex flex-col gap-2">
-            <div class="text-xs font-semibold bg-secondary w-fit py-0.5 px-2 rounded-lg capitalize">
+            <div class="text-xs bg-secondary w-fit py-0.5 px-2 rounded-lg capitalize text-white dark:bg-gray-500">
                 {{ 'brand' | translate }}: {{ product.brand }}
             </div>
             <h1 class="text-4xl font-bold">{{ product.title }}</h1>
@@ -38,8 +38,11 @@
                 </div>
 
                 <!-- The Numeric Rating -->
-                <span class="text-sm font-medium text-gray-500 ml-1 mt-0.5">{{ product.rating | number:'1.0-1'}} ({{
-                    product.reviews?.length || 0 }} {{ 'reviews' | translate }})</span>
+                <a href="#reviews" (click)="scrollToReviews($event)"
+                    class="text-sm font-medium text-blue-500 underline ml-1 mt-0.5 cursor-pointer">
+                    {{ product.rating | number:'1.0-1' }}
+                    ({{ product.reviews?.length || 0 }} {{ 'reviews' | translate }})
+                </a>
             </div>
             <div class="flex items-center gap-4 mb-2">
                 <p class="text-lg">{{ product.price | convertPrice: currency }}</p>
@@ -49,16 +52,17 @@
                 </span>
                 }
             </div>
-            <p class="text-green-500 font-bold capitalize">{{ product.warrantyInformation }}</p>
-            <p class="text-gray-700 font-bold">{{ product.shippingInformation }}</p>
-            <p class="text-gray-700">{{ product.description }}</p>
+            <p class="text-green-500 font-bold capitalize dark:text-green-400">{{ product.warrantyInformation }}</p>
+            <p class="text-gray-700 font-bold dark:text-gray-300">{{ product.shippingInformation }}</p>
+            <p class="text-gray-700 dark:text-gray-300">{{ product.description }}</p>
 
 
-            <div class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200">
+            <div
+                class="mt-6 divide-y divide-gray-200 rounded-lg border border-gray-200 overflow-hidden shadow-sm dark:divide-gray-600 dark:border-gray-600 dark:shadow-gray-700">
                 <!-- Physical Specifications -->
                 <div>
                     <button type="button"
-                        class="flex w-full items-center justify-between p-4 text-left font-semibold cursor-pointer bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors duration-300"
+                        class="flex w-full items-center justify-between p-4 text-left font-semibold cursor-pointer bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
                         [attr.aria-expanded]="openAccordion() === 'specs'" (click)="toggle('specs')">
                         {{ 'physicalSpecifications' | translate }}
                         <svg class="size-5 transition-transform duration-300"
@@ -70,17 +74,37 @@
                     <div class="grid transition-[grid-template-rows] duration-300"
                         [class]="openAccordion() === 'specs' ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
                         <div class="overflow-hidden">
-                            <div class="px-4 py-4 text-gray-600">
-                                <p>
-                                    <span class="font-semibold">{{ 'weight' | translate }}: </span>{{
-                                    product?.weight }} {{ 'gm' | translate }}
-                                </p>
-                                <p><span class="font-semibold">{{ 'width' | translate }}: </span>{{
-                                    product.dimensions?.width }} {{ 'cm' | translate }}</p>
-                                <p><span class="font-semibold">{{ 'height' | translate }}: </span>{{
-                                    product.dimensions?.height }} {{ 'cm' | translate }}</p>
-                                <p><span class="font-semibold">{{ 'depth' | translate }}: </span>{{
-                                    product.dimensions?.depth }} {{ 'cm' | translate }}</p>
+                            <div class="px-4 py-4">
+                                <table class="w-full text-sm text-gray-600 dark:text-gray-300">
+                                    <caption class="sr-only">{{ 'specifications' | translate }}</caption>
+                                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                        <tr>
+                                            <th scope="row" class="py-2 pe-4 text-start font-semibold w-1/5">
+                                                {{ 'weight' | translate }}
+                                            </th>
+                                            <td class="py-2">{{ product.weight }} {{ 'gm' | translate }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" class="py-2 pe-4 text-start font-semibold">
+                                                {{ 'width' | translate }}
+                                            </th>
+                                            <td class="py-2">{{ product.dimensions?.width }} {{ 'cm' | translate }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" class="py-2 pe-4 text-start font-semibold">
+                                                {{ 'height' | translate }}
+                                            </th>
+                                            <td class="py-2">{{ product.dimensions?.height }} {{ 'cm' | translate }}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" class="py-2 pe-4 text-start font-semibold">
+                                                {{ 'depth' | translate }}
+                                            </th>
+                                            <td class="py-2">{{ product.dimensions?.depth }} {{ 'cm' | translate }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -96,9 +120,9 @@
 </div>
 
 <!-- Product reviews -->
-<div class="px-4 py-8">
+<div id="reviews" class="px-4 py-8">
     <h1 class="text-2xl font-bold mb-4 capitalize">{{ 'product-reviews' | translate }}</h1>
-    @for (review of product.reviews; track review) {
+    @for (review of product.reviews | slice:0:5; track review) {
     <div class="review-item mb-4 p-4 border border-gray-200 rounded-lg shadow-sm">
         <div class="flex gap-2 items-center mb-1">
             <p class="reviewer-name"> {{ review.reviewerName }} </p>
