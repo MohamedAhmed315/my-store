@@ -1,0 +1,24 @@
+<div class="pt-36 px-4">
+    <div class="flex items-center gap-2 mb-2">
+        <a [routerLink]="['/categories']"
+            class="hover:underline flex items-center gap-2 text-sm md:text-normal font-semibold text-primary dark:text-primary-dark">
+            <i class="bi bi-arrow-left text-lg md:text-2xl rtl:rotate-180 "></i>
+            {{ 'back-to-categories' | translate }}
+        </a>
+    </div>
+
+    <h1 class="text-4xl font-bold">
+        {{ (categoryName$ | async) | titlecase | translate }}
+    </h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 py-8">
+        @if (productList$ | async; as products) {
+        @for (product of products; track product.id) {
+        <app-product-card [product]="product"></app-product-card>
+        } @empty {
+        <p>{{ 'no-products-found' | translate }}</p>
+        }
+        } @else {
+        <p>{{ 'loading' | translate }}</p>
+        }
+    </div>
+</div>

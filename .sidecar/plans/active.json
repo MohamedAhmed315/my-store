@@ -1,0 +1,14 @@
+{
+  "goal": "how to use autocomplete code",
+  "messages": [
+    {
+      "role": "user",
+      "content": "how to use autocomplete code"
+    }
+  ],
+  "turnCount": 1,
+  "runId": "run-1794228189412",
+  "createdAt": 1794228189412,
+  "updatedAt": 1794228189525,
+  "plan": null
+}

@@ -8,7 +8,7 @@
             [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
             <div class="swiper-wrapper">
                 @for (image of product.images; track image) {
-                <div class="swiper-slide p-4 relative w-full h-full flex! items-center justify-center">
+                <div class="swiper-slide p-4 relative w-full h-full flex! items-center justify-center" [class]="currentLang === 'ar' ? 'mr-0!' : 'ml-0!'">
                     <img [src]="image" [alt]="product.title" class="w-auto h-auto md:h-full m-auto " />
                 </div>
                 }

@@ -11,8 +11,8 @@ export interface Product {
     category?: string;
     availabilityStatus?: string;
     reviews?: any[];
-    shippingInformation? : string;
-    warrantyInformation? : string;
+    shippingInformation?: string;
+    warrantyInformation?: string;
     description?: string;
     weight?: number;
     dimensions?: {
@@ -22,3 +22,9 @@ export interface Product {
     };
 }
 
+export interface ProductListResponse {
+    products: Product[];
+    limit: number;
+    skip: number;
+    total: number;
+}

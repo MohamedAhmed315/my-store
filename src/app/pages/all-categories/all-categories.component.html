@@ -1,0 +1,20 @@
+<div class="pt-36 px-4">
+    <h1 class="text-4xl font-bold mb-4">{{ 'browse-by-category' | translate }}</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-8">
+        @if (categoriesWithCounts$ | async; as categories) {
+        @for (category of categories; track category.name) {
+        <a [routerLink]="['/category', category.slug]">
+            <div
+                class="bg-gray-200 dark:bg-gray-700 rounded-lg p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-md transition-shadow duration-300">
+                <span class="text-lg font-semibold capitalize dark:text-white">
+                    {{ category.name }}
+                    <span class="text-sm text-gray-500 dark:text-gray-400">
+                        ({{ category.count }})
+                    </span>
+                </span>
+            </div>
+        </a>
+        }
+        }
+    </div>
+</div>

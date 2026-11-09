@@ -9,5 +9,16 @@ export const routes: Routes = [
         path: 'product/:id',
         loadComponent: () => import('./pages/product-details/product-details.component').then((c) => c.ProductDetailsComponent)
     },
+    {
+        path: 'categories',
+        loadComponent: () => import('./pages/all-categories/all-categories.component').then((c) => c.AllCategoriesComponent)
+    },
+    {
+        path: 'category/:category',
+        loadComponent: () => import('./pages/product-list/product-list.component').then((c) => c.ProductListComponent)
+    },
+    {
+        path: 'auth',
+        loadComponent: () => import('./pages/auth/auth.component').then((c) => c.AuthComponent)
+    }
 ];
- 

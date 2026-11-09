@@ -13,6 +13,9 @@
           <a routerLink="/" class="block rounded cursor-pointer" aria-current="page">{{ 'home' | translate }}</a>
         </li>
         <li class="mx-0">
+          <a routerLink="/categories" class="block rounded cursor-pointer">{{ 'categories' | translate }}</a>
+        </li>
+        <li class="mx-0">
           <!-- Dropdown -->
           <div class="inline-block">
             <button (click)="toggleDropdown()"
@@ -73,6 +76,11 @@
         </li>
         <li>
           <app-theme-change></app-theme-change>
+        </li>
+        <li>
+          <a routerLink="/auth">
+            <i class="bi bi-person text-xl cursor-pointer"></i>
+          </a>
         </li>
       </ul>
     </div>

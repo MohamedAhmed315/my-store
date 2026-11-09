@@ -37,5 +37,12 @@
     "privacyPolicy": "سياسة الخصوصية",
     "termsOfService": "شروط الخدمة",
     "contactUs": "اتصل بنا",
-    "allRightsReserved": "جميع الحقوق محفوظة"
+    "allRightsReserved": "جميع الحقوق محفوظة",
+    "categories": "الفئات",
+    "browse-by-category": "تصفح حسب الفئة",
+    "all-products": "جميع المنتجات",
+    "no-products-found": "لم يتم العثور على منتجات",
+    "loading": "جارٍ التحميل...",
+    "products": "منتجات",
+    "back-to-categories": "العودة إلى الفئات"
 }
