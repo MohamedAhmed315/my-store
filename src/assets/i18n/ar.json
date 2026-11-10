@@ -51,5 +51,9 @@
     "password": "كلمة المرور",
     "login": "تسجيل الدخول",
     "no-account": "ليس لديك حساب؟",
-    "sign-up-here": "سجّل هنا"
+    "sign-up-here": "سجّل هنا",
+    "logout": "تسجيل الخروج",
+    "cancel": "إلغاء",
+    "confirm-logout": "تأكيد تسجيل الخروج",
+    "logout-message": "هل ترغب في تسجيل الخروج بالفعل?"
 }

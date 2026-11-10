@@ -51,5 +51,9 @@
     "password": "Password",
     "login": "Login",
     "no-account": "Don't have an account?",
-    "sign-up-here": "Sign up here"
+    "sign-up-here": "Sign up here",
+    "logout": "Logout",
+    "cancel": "Cancel",
+    "confirm-logout": "Confirm Logout",
+    "logout-message": "Are you sure you want to logout?"
 }

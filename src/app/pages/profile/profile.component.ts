@@ -1,9 +1,13 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AuthenticationService } from '../../services/authentication.service';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { LanguageService } from '../../services/language-service.service';
+import { TranslatePipe } from '@ngx-translate/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe, CommonModule],
   selector: 'app-profile',
   styleUrl: './profile.component.scss',
   templateUrl: './profile.component.html',
@@ -11,9 +15,42 @@ import { Router } from '@angular/router';
 export class ProfileComponent {
   private authenticationService = inject(AuthenticationService);
   private router = inject(Router);
+  toastr = inject(ToastrService);
+  private languageService = inject(LanguageService);
 
-  logout() {
+  get currentLang() {
+    return this.languageService.lang();
+  }
+
+  isLogoutModalOpen = signal(false);
+
+  openLogoutModal() {
+    this.isLogoutModalOpen.set(true);
+  }
+
+  closeLogoutModal() {
+    this.isLogoutModalOpen.set(false);
+  }
+
+  confirmLogout() {
     this.authenticationService.logout();
-    this.router.navigate(['/']);
+    this.showSuccessToast();
+    this.closeLogoutModal();
+
+    setTimeout(() => {
+      this.router.navigate(['/']);
+    }, 1000);
+  }
+
+  showSuccessToast() {
+    this.toastr.success(
+      this.currentLang === 'ar' ?
+        'تم تسجيل الخروج بنجاح!' :
+        'Logged out successfully!', '',
+      {
+        timeOut: 3000,
+        positionClass: this.currentLang === 'ar' ? 'toast-top-right' : 'toast-top-left',
+        closeButton: true,
+      });
   }
 }
