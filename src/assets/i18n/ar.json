@@ -44,5 +44,12 @@
     "no-products-found": "لم يتم العثور على منتجات",
     "loading": "جارٍ التحميل...",
     "products": "منتجات",
-    "back-to-categories": "العودة إلى الفئات"
+    "back-to-categories": "العودة إلى الفئات",
+    "hello": "مرحبا",
+    "login-title": "سجّل الدخول إلى حسابك",
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "login": "تسجيل الدخول",
+    "no-account": "ليس لديك حساب؟",
+    "sign-up-here": "سجّل هنا"
 }

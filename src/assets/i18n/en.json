@@ -44,5 +44,12 @@
     "no-products-found": "No products found",
     "loading": "Loading...",
     "products": "Products",
-    "back-to-categories": "Back to Categories"
+    "back-to-categories": "Back to Categories",
+    "hello": "Hello",
+    "login-title": "Log in to your account",
+    "username": "Username",
+    "password": "Password",
+    "login": "Login",
+    "no-account": "Don't have an account?",
+    "sign-up-here": "Sign up here"
 }

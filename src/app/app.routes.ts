@@ -18,7 +18,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/product-list/product-list.component').then((c) => c.ProductListComponent)
     },
     {
-        path: 'auth',
+        path: 'login',
         loadComponent: () => import('./pages/auth/auth.component').then((c) => c.AuthComponent)
+    },
+    {
+        path: 'profile',
+        loadComponent: () => import('./pages/profile/profile.component').then((c) => c.ProfileComponent)
     }
 ];

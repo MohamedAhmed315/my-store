@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
 import { ThemeChangeComponent } from '../theme-change/theme-change.component';
+import { AuthenticationService } from '../../services/authentication.service';
 
 @Component({
   selector: 'app-navbar',
@@ -29,6 +30,10 @@ export class NavbarComponent {
   private translate = inject(TranslateService);
   toastr = inject(ToastrService);
   private languageService = inject(LanguageService);
+  private authService = inject(AuthenticationService);
+  readonly isLoggedIn = this.authService.isLoggedIn;
+  readonly currentUser = this.authService.currentUser;
+  
 
   get currentLang() {
     return this.languageService.lang();

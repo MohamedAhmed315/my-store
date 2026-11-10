@@ -78,9 +78,16 @@
           <app-theme-change></app-theme-change>
         </li>
         <li>
-          <a routerLink="/auth">
+
+          @if (!isLoggedIn()) {
+          <a routerLink="/login">
             <i class="bi bi-person text-xl cursor-pointer"></i>
           </a>
+          } @else {
+          <a routerLink="/profile">
+            <p class="cursor-pointer">{{'hello' | translate}}, {{ currentUser()?.firstName || currentUser()?.username }}!</p>
+          </a>
+          }
         </li>
       </ul>
     </div>
