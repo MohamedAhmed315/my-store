@@ -26,7 +26,6 @@ export class ProductsService {
   getAllCategoriesWithCounts(): Observable<Category[]> {
     return this.getAllCategories().pipe(
       switchMap((categories: Category[]) => {
-        // Fetch the full product list for each category (no limit param)
         const requests = categories.map(category =>
           this.http.get<any>(`${this.apiUrl}/products/category/${category.slug}`)
         );
@@ -36,7 +35,6 @@ export class ProductsService {
             return categories.map((category, index) => ({
               name: category.name,
               slug: category.slug,
-              // The API returns the full array, so we count it here
               count: responses[index].products.length
             }));
           })

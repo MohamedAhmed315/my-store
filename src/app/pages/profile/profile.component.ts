@@ -5,6 +5,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
+import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
   imports: [TranslatePipe, CommonModule],
@@ -17,6 +18,9 @@ export class ProfileComponent {
   private router = inject(Router);
   toastr = inject(ToastrService);
   private languageService = inject(LanguageService);
+  private authService = inject(AuthenticationService);
+  wishlistService = inject(WishlistService);
+  readonly currentUser = this.authService.currentUser;
 
   get currentLang() {
     return this.languageService.lang();

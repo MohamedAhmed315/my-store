@@ -55,5 +55,21 @@
     "logout": "Logout",
     "cancel": "Cancel",
     "confirm-logout": "Confirm Logout",
-    "logout-message": "Are you sure you want to logout?"
+    "logout-message": "Are you sure you want to logout?",
+    "hint": "Hint",
+    "hint-text": "Use these credentials to log in",
+    "personal-info": "Personal Information",
+    "gender": "Gender",
+    "age-birth": "Age / Birth Date",
+    "phone": "Phone",
+    "address": "Address",
+    "location": "Location",
+    "company-details": "Company Details",
+    "company-name": "Company Name",
+    "company-address": "Company Address",
+    "na": "N/A",
+    "years": "years",
+    "added-to-wishlist": "Added to wishlist",
+    "removed-from-wishlist": "Removed from wishlist",
+    "please-login-first": "Please Login First"
 }

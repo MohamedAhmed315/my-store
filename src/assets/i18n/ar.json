@@ -55,5 +55,21 @@
     "logout": "تسجيل الخروج",
     "cancel": "إلغاء",
     "confirm-logout": "تأكيد تسجيل الخروج",
-    "logout-message": "هل ترغب في تسجيل الخروج بالفعل?"
+    "logout-message": "هل ترغب في تسجيل الخروج بالفعل?",
+    "hint": "تلميح",
+    "hint-text": "استخدم بيانات الاعتماد هذه لتسجيل الدخول",
+    "personal-info": "المعلومات الشخصية",
+    "gender": "الجنس",
+    "age-birth": "العمر / تاريخ الميلاد",
+    "phone": "رقم الهاتف",
+    "address": "العنوان",
+    "location": "الموقع",
+    "company-details": "تفاصيل الشركة",
+    "company-name": "اسم الشركة",
+    "company-address": "عنوان الشركة",
+    "na": "غير متوفر",
+    "years": "سنة",
+    "added-to-wishlist": "تمت الإضافة إلى المفضلة",
+    "removed-from-wishlist": "تمت الإزالة من المفضلة",
+    "please-login-first": "من فضلك سجّل الدخول أولاً"
 }

@@ -41,12 +41,23 @@
                         class="bg-primary w-full text-white py-2 px-4 rounded-lg hover:bg-secondary cursor-pointer">
                         {{ 'login' | translate }}
                     </button>
-                    <p class="text-sm text-center font-light text-gray-500 dark:text-gray-400">
+                    <p class="text-sm text-center font-light text-gray-500 dark:text-gray-400 mb-2">
                         {{ 'no-account' | translate }}
                         <a href="#" class="font-medium text-primary-600 hover:underline dark:text-primary-500">
                             {{ 'sign-up-here' | translate }}
                         </a>
                     </p>
+                    <p (click)="openHint()" class="cursor-pointer underline text-blue-500 text-center">
+                        {{ 'hint' | translate }}
+                    </p>
+                    @if (hintDisplayed) {
+                    <div>{{'hint-text' | translate}}</div>
+                    <p>{{'username' | translate}}: <span class="font-bold">emilys</span></p>
+                    <p>{{'password' | translate}}: <span class="font-bold">emilyspass</span></p>
+                    <hr>
+                    <p>{{'username' | translate}}: <span class="font-bold">michaelw</span></p>
+                    <p>{{'password' | translate}}: <span class="font-bold">michaelwpass</span></p>
+                    }
                 </form>
             </div>
         </div>

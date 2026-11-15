@@ -1,4 +1,5 @@
-<div class="product-card bg-gray-100 p-4 h-full border border-gray-300 rounded-xl shadow-xl capitalize flex flex-col dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+<div
+  class="product-card bg-gray-100 p-4 h-full border border-gray-300 rounded-xl shadow-xl capitalize flex flex-col dark:bg-gray-700 dark:border-gray-600 dark:text-white">
   <div class="relative">
     <a [routerLink]="['/product', product.id]">
       <img [src]="product.thumbnail" [alt]="product.title"
@@ -6,11 +7,22 @@
         height="300" loading="lazy">
     </a>
 
-    <i class="bi bi-heart text-2xl absolute top-2 right-2 text-gray-400 hover:text-red-500 cursor-pointer"></i>
+    <button (click)="handleWishlistClick()"
+      class="absolute top-2 right-2 p-1 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-full hover:scale-110 transition-transform cursor-pointer"
+      [attr.aria-label]="'wishlist' | translate">
+
+      <i class="bi text-xl transition-colors duration-200"
+        [class.bi-heart-fill]="wishlistService.isInWishlist(product.id)"
+        [class.text-red-500]="wishlistService.isInWishlist(product.id)"
+        [class.bi-heart]="!wishlistService.isInWishlist(product.id)"
+        [class.text-gray-500]="!wishlistService.isInWishlist(product.id)">
+      </i>
+    </button>
   </div>
 
   <!-- Category -->
-  <div class="text-xs font-semibold bg-secondary text-white w-fit mb-2 py-0.5 px-2 rounded-lg dark:bg-gray-500">{{ product.category }}</div>
+  <div class="text-xs font-semibold bg-secondary text-white w-fit mb-2 py-0.5 px-2 rounded-lg dark:bg-gray-500">{{
+    product.category }}</div>
 
   <!-- Title -->
   <div class="flex-grow">{{ product.title }}</div>
@@ -30,7 +42,8 @@
     </div>
 
     <!-- The Numeric Rating -->
-    <span class="text-sm font-medium text-gray-500 ml-1 mt-0.5 dark:text-gray-300">{{ product.rating | number:'1.0-1'}} ({{
+    <span class="text-sm font-medium text-gray-500 ml-1 mt-0.5 dark:text-gray-300">{{ product.rating | number:'1.0-1'}}
+      ({{
       product.reviews?.length || 0 }} {{ 'reviews' | translate }})</span>
   </div>
 

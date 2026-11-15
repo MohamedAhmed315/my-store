@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   imports: [TranslatePipe, ReactiveFormsModule],
@@ -19,6 +19,8 @@ export class AuthComponent {
   toastr = inject(ToastrService);
   private languageService = inject(LanguageService);
   private router = inject(Router);
+  private hintDisplayed: boolean = false;
+  private route = inject(ActivatedRoute);
 
   loginForm = new FormGroup({
     username: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -29,7 +31,6 @@ export class AuthComponent {
     return this.languageService.lang();
   }
 
-
   onSubmit() {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -37,19 +38,15 @@ export class AuthComponent {
     }
 
     const { username, password } = this.loginForm.getRawValue();
-    // this.loading.set(true)
-
-    // username: 'emilys',
-    // password: 'emilyspass',
-
     this.authenticationService.login(username, password)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
-          console.log('Login successful:', response);
           this.showSuccessToast();
+          const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/';
+
           setTimeout(() => {
-            this.router.navigate(['/']);
+            this.router.navigateByUrl(returnUrl);
           }, 1000);
 
         },
@@ -83,5 +80,9 @@ export class AuthComponent {
         positionClass: this.currentLang === 'ar' ? 'toast-top-right' : 'toast-top-left',
         closeButton: true,
       });
+  }
+
+  openHint() {
+    this.hintDisplayed = !this.hintDisplayed;
   }
 }

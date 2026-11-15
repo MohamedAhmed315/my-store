@@ -33,7 +33,22 @@ export class NavbarComponent {
   private authService = inject(AuthenticationService);
   readonly isLoggedIn = this.authService.isLoggedIn;
   readonly currentUser = this.authService.currentUser;
-  
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  closeMobileMenu() {
+    this.isMobileMenuOpen = false;
+  }
+
+  @HostListener('document:click', ['$event'])
+  clickoutside(event: Event) {
+    if (!this.eRef.nativeElement.contains(event.target)) {
+      this.isDropdownOpen = false;
+      this.isMobileMenuOpen = false; // Add this line
+    }
+  }
 
   get currentLang() {
     return this.languageService.lang();

@@ -1,8 +1,146 @@
-<div class="pt-36 px-4">
-    <button (click)="openLogoutModal()" class="flex items-center gap-2 text-red-600 hover:text-red-700 font-medium cursor-pointer">
-        <i class="bi bi-box-arrow-right"></i>
-        <span>{{'logout' | translate}}</span>
-    </button>
+<div class="pt-36 px-4 pb-12 min-h-screen transition-colors duration-200">
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Header & Logout -->
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+                {{ 'hello' | translate }}, {{ currentUser()?.firstName }}!
+            </h1>
+            <button (click)="openLogoutModal()"
+                class="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/30 dark:text-red-400 dark:hover:bg-red-900/50 rounded-lg font-medium transition-colors cursor-pointer">
+                <i class="bi bi-box-arrow-right text-lg"></i>
+                <span>{{ 'logout' | translate }}</span>
+            </button>
+        </div>
+
+        <!-- Profile Card -->
+        <div
+            class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+
+            <!-- Cover / Header Background -->
+            <div class="h-32 bg-blue-600 dark:bg-blue-900"></div>
+
+            <!-- Avatar & Basic Info -->
+            <div class="px-6 sm:px-10 pb-8 relative">
+                <div class="flex flex-col sm:flex-row items-center sm:items-end gap-6 -mt-12 mb-6">
+                    <img [src]="currentUser()?.image" alt="Profile Image"
+                        class="w-32 h-32 rounded-full border-4 border-white dark:border-gray-800 object-cover bg-gray-100 shadow-md">
+                    <div class="text-center sm:text-left mb-2">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                            {{ currentUser()?.firstName }} {{ currentUser()?.lastName }}
+                        </h2>
+                        <p class="text-gray-500 dark:text-gray-400">{{ currentUser()?.email }}</p>
+                    </div>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+
+                    <!-- Personal Info -->
+                    <div class="space-y-4">
+                        <h3
+                            class="text-lg font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-2">
+                            {{ 'personal-info' | translate}}
+                        </h3>
+
+                        <div class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                            <i class="bi bi-person text-blue-500 text-xl w-6"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">
+                                    {{ 'gender' | translate}}
+                                </p>
+                                <p class="font-medium capitalize">{{ currentUser()?.gender }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                            <i class="bi bi-calendar text-blue-500 text-xl w-6"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">
+                                    {{ 'age-birth' | translate}}
+                                </p>
+                                <p class="font-medium">{{ currentUser()?.age }} {{ 'years' | translate }} ({{
+                                    currentUser()?.birthDate }})
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 text-gray-700 dark:text-gray-300">
+                            <i class="bi bi-telephone text-blue-500 text-xl w-6"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">
+                                    {{ 'phone' | translate }}
+                                </p>
+                                <p class="font-medium">{{ currentUser()?.phone || 'na' | translate }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address Info -->
+                    <div class="space-y-4">
+                        <h3
+                            class="text-lg font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-2">
+                            {{ 'address' | translate }}
+                        </h3>
+
+                        <div class="flex items-start gap-3 text-gray-700 dark:text-gray-300">
+                            <i class="bi bi-geo-alt text-green-500 text-xl w-6 mt-1"></i>
+                            <div>
+                                <p class="text-xs text-gray-500">{{ 'location' | translate }}</p>
+                                <p class="font-medium">{{ currentUser()?.address?.address || 'na' | translate }}</p>
+                                <p class="text-sm">
+                                    {{ currentUser()?.address?.city }},
+                                    {{ currentUser()?.address?.state }}
+                                    {{ currentUser()?.address?.postalCode }},
+                                    {{ currentUser()?.address?.country }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Info (Full Width) -->
+                    <div class="space-y-4 md:col-span-2 mt-4">
+                        <h3
+                            class="text-lg font-semibold text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-2">
+                            {{ 'company-details' | translate }}
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 text-gray-700 dark:text-gray-300">
+                                <i class="bi bi-building text-purple-500 text-xl w-6 mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-gray-500">
+                                        {{ 'company-name' | translate }}
+                                    </p>
+                                    <p class="font-medium">
+                                        {{ currentUser()?.company?.name || 'na' | translate }}
+                                    </p>
+                                    <p class="text-sm text-gray-500">{{ currentUser()?.company?.title }} - {{
+                                        currentUser()?.company?.department }}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 text-gray-700 dark:text-gray-300">
+                                <i class="bi bi-map text-purple-500 text-xl w-6 mt-1"></i>
+                                <div>
+                                    <p class="text-xs text-gray-500">
+                                        {{ 'company-address' | translate }}
+                                    </p>
+                                    <p class="font-medium">{{ currentUser()?.company?.address?.address ||
+                                        'na' | translate }} </p>
+                                    <p class="text-sm">
+                                        {{ currentUser()?.company?.address?.city }},
+                                        {{ currentUser()?.company?.address?.state }},
+                                        {{ currentUser()?.company?.address?.country }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Logout Modal -->
     @if (isLogoutModalOpen()) {
