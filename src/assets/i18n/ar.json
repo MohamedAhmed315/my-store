@@ -71,5 +71,11 @@
     "years": "سنة",
     "added-to-wishlist": "تمت الإضافة إلى المفضلة",
     "removed-from-wishlist": "تمت الإزالة من المفضلة",
-    "please-login-first": "من فضلك سجّل الدخول أولاً"
+    "please-login-first": "من فضلك سجّل الدخول أولاً",
+    "wishlist": "قائمة الأمنيات",
+    "view-wishlist": "عرض قائمة الأمنيات",
+    "delete-all": "إزالة الكل",
+    "clear-wishlist": "مسح قائمة الأمنيات",
+    "clear-wishlist-message": "هل أنت متأكد من رغبتك في حذف جميع المنتجات من قائمة الأمنيات؟",
+    "wishlist-is-empty": "قائمة الأمنيات فارغة!"
 }

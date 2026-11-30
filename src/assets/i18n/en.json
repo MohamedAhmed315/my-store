@@ -71,5 +71,11 @@
     "years": "years",
     "added-to-wishlist": "Added to wishlist",
     "removed-from-wishlist": "Removed from wishlist",
-    "please-login-first": "Please Login First"
+    "please-login-first": "Please Login First",
+    "wishlist": "Wishlist",
+    "view-wishlist": "View Wishlist",
+    "delete-all": "Delete all",
+    "clear-wishlist": "clear wishlist",
+    "clear-wishlist-message": "Are you sure you want to delete all products from wishlist?",
+    "wishlist-is-empty": "Your wishlist is empty!"
 }

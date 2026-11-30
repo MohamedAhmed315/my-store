@@ -1,4 +1,11 @@
-<app-navbar></app-navbar>
-<router-outlet />
-<app-back-to-top></app-back-to-top>
-<app-footer></app-footer>
+<div class="flex flex-col min-h-screen">
+    <app-navbar></app-navbar>
+
+    <main class="flex-grow flex flex-col w-full">
+        <router-outlet />
+    </main>
+
+    <app-back-to-top></app-back-to-top>
+    <app-footer></app-footer>
+
+</div>

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { AuthenticationService } from '../../services/authentication.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
 import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
-  imports: [TranslatePipe, CommonModule],
+  imports: [TranslatePipe, CommonModule, RouterLink],
   selector: 'app-profile',
   styleUrl: './profile.component.scss',
   templateUrl: './profile.component.html',

@@ -7,17 +7,9 @@
         height="300" loading="lazy">
     </a>
 
-    <button (click)="handleWishlistClick()"
-      class="absolute top-2 right-2 p-1 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-full hover:scale-110 transition-transform cursor-pointer"
-      [attr.aria-label]="'wishlist' | translate">
-
-      <i class="bi text-xl transition-colors duration-200"
-        [class.bi-heart-fill]="wishlistService.isInWishlist(product.id)"
-        [class.text-red-500]="wishlistService.isInWishlist(product.id)"
-        [class.bi-heart]="!wishlistService.isInWishlist(product.id)"
-        [class.text-gray-500]="!wishlistService.isInWishlist(product.id)">
-      </i>
-    </button>
+    <div class="absolute top-0 right-0">
+      <app-wishlist-icon [product]="product"></app-wishlist-icon>
+    </div>
   </div>
 
   <!-- Category -->

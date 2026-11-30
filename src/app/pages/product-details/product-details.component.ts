@@ -11,11 +11,12 @@ import { ConvertPricePipe } from '../../pipes/convert-price.pipe';
 import { signal } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { Product } from '../../models/product.model';
+import { WishlistIconComponent } from '../../components/wishlist-icon/wishlist-icon.component';
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [AsyncPipe, ConvertPricePipe, TranslatePipe, CommonModule],
+  imports: [AsyncPipe, ConvertPricePipe, TranslatePipe, CommonModule, WishlistIconComponent],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
 })
