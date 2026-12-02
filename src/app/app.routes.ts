@@ -31,6 +31,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/wishlist/wishlist.component').then((c) => c.WishlistComponent), canActivate: [authGuard]
     },
     {
+        path: 'cart',
+        loadComponent: () => import('./pages/shopping-cart/shopping-cart.component').then((c) => c.ShoppingCartComponent), canActivate: [authGuard]
+    },
+    {
         path: '**',
         redirectTo: ''
     }

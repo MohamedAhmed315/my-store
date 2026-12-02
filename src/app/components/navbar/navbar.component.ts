@@ -8,11 +8,12 @@ import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
 import { ThemeChangeComponent } from '../theme-change/theme-change.component';
 import { AuthenticationService } from '../../services/authentication.service';
+import { ShoppingCartIconComponent } from '../shopping-cart-icon/shopping-cart-icon.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [TranslatePipe, CommonModule, TopOfferBarComponent, RouterLink, ThemeChangeComponent],
+  imports: [TranslatePipe, CommonModule, TopOfferBarComponent, RouterLink, ThemeChangeComponent, ShoppingCartIconComponent],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'

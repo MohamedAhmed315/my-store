@@ -1,0 +1,19 @@
+<div class=" flex items-center justify-between">
+    <div class="flex gap-2 w-fit">
+        <button
+            class="w-8 h-8 bg-secondary rounded-[50%] text-white text-2xl flex items-baseline justify-center cursor-pointer transition duration-100 hover:bg-primary"
+            (click)="decreaseQuantity()">-</button>
+
+        <span class="min-w-6 text-center text-lg text-black dark:text-white">{{ quantity() || 1}}</span>
+
+        <button
+            class="w-8 h-8 bg-secondary rounded-[50%] text-white text-2xl flex items-baseline justify-center cursor-pointer transition duration-300 hover:bg-primary"
+            (click)="increaseQuantity()">+</button>
+    </div>
+
+    <!-- Remove from cart -->
+    <button (click)="removeFromCart()"
+        class="flex items-center gap-2 px-4 py-2 bg-red-100 text-red-600 hover:bg-red-200 dark:bg-red-900/30 dark:text-red-400 dark:hover:bg-red-900/50 rounded-lg font-medium transition-colors duration-300 cursor-pointer">
+        <i class="bi bi-trash text-lg"></i>
+    </button>
+</div>

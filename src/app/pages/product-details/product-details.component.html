@@ -116,10 +116,9 @@
                 </div>
             </div>
 
-            <button (click)="addToCart(product)"
-                class="mt-4 w-full lg:w-1/2 bg-primary w-full text-white py-2 px-4 rounded-lg hover:bg-secondary cursor-pointer shadow-xl transition-colors duration-300">
-                {{ 'add-to-cart' | translate }}
-            </button>
+            <div class="mt-4 w-full lg:w-1/2">
+               <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
+            </div>
         </div>
     </div>
 </div>

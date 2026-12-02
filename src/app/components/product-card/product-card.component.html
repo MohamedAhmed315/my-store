@@ -3,8 +3,8 @@
   <div class="relative">
     <a [routerLink]="['/product', product.id]">
       <img [src]="product.thumbnail" [alt]="product.title"
-        class="w-full object-cover mb-4 rounded hover:scale-110 transition-transform duration-300" width="300"
-        height="300" loading="lazy">
+        class="w-full object-contain h-50 mb-4 rounded hover:scale-120 transition-transform duration-300" width="300"
+        height="200" loading="lazy">
     </a>
 
     <div class="absolute top-0 right-0">
@@ -17,7 +17,7 @@
     product.category }}</div>
 
   <!-- Title -->
-  <div class="flex-grow">{{ product.title }}</div>
+  <div class="grow">{{ product.title }}</div>
 
   <div class="flex items-center gap-1 my-2">
     <!-- Star Container -->
@@ -49,8 +49,10 @@
       }
     </div>
 
-    <button (click)="addToCart(product)" type="button"
-      class="bg-primary w-full text-white py-2 px-4 rounded-lg hover:bg-secondary cursor-pointer">
-      {{ 'add-to-cart' | translate }}</button>
+    @if (!isCartView) {
+    <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
+    } @else {
+    <app-product-quantity [productId]="product.id" [(quantity)]="product.quantity"> </app-product-quantity>
+    }
   </div>
 </div>

@@ -37,6 +37,7 @@
               "node_modules/swiper/modules/navigation.css",
               "node_modules/swiper/modules/pagination.css",
               "node_modules/ngx-toastr/toastr.css",
+              "src/assets/scss/tailwind.css",
               "src/assets/scss/style.scss"
             ],
             "scripts": []

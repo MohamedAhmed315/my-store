@@ -23,8 +23,12 @@ export interface Product {
 }
 
 export interface ProductListResponse {
-    products: Product[];
+    products: CartItem[];
     limit: number;
     skip: number;
     total: number;
+}
+
+export interface CartItem extends Product {
+    quantity: number;
 }

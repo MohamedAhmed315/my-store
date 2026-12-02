@@ -1,0 +1,12 @@
+<div class="flex flex-wrap items-center justify-center gap-12">
+    <button routerLink="/cart" class="relative cursor-pointer">
+        <i class="bi bi-cart4 text-black dark:text-white font-bold"></i>
+
+        @if (cartService.cartCount() > 0) {
+        <div
+            class="bg-red-500 text-white rounded-[50%] w-5 h-5 text-xs absolute -top-2 inset-x-2 flex items-center justify-center">
+            {{cartService.cartCount()}}
+        </div>
+        }
+    </button>
+</div>

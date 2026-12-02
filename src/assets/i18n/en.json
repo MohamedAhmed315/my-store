@@ -77,5 +77,10 @@
     "delete-all": "Delete all",
     "clear-wishlist": "clear wishlist",
     "clear-wishlist-message": "Are you sure you want to delete all products from wishlist?",
-    "wishlist-is-empty": "Your wishlist is empty!"
+    "wishlist-is-empty": "Your wishlist is empty!",
+    "cart-is-empty": "Your cart is empty!",
+    "start-shopping-now": "Start shopping now",
+    "shopping-cart": "Shopping Cart",
+    "clear-cart": "clear shopping cart",
+    "clear-cart-message": "Are you sure you want to delete all products from the cart?"
 }

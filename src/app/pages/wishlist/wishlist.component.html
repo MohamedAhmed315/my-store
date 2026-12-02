@@ -1,9 +1,5 @@
-<!-- 1. flex-grow to fill <main>, flex-col to stack -->
-<div class="pt-36 px-4 pb-12 flex flex-col flex-grow w-full">
-    
-    <!-- 2. flex-grow to fill remaining space -->
-    <div class="container flex-grow flex flex-col w-full">
-        
+<div class="pt-36 px-4 pb-12 flex flex-col grow w-full">
+    <div class="container grow flex flex-col w-full">
         <!-- Title row -->
         <div class="flex justify-between">
             <h1 class="text-2xl font-bold">{{ 'wishlist' | translate }}</h1>
@@ -18,8 +14,7 @@
         </div>
 
         @if (wishlistService.wishlist().length === 0) {
-        <!-- 3. grid place-items-center magically centers everything inside it perfectly -->
-        <div class="flex-grow grid place-items-center py-4">
+        <div class="grow grid place-items-center py-4">
             <div class="text-center">
                 <i class="bi bi-emoji-astonished text-5xl mb-4 text-gray-400 dark:text-gray-500 block"></i>
                 <p class="text-lg text-gray-500">{{ 'wishlist-is-empty' | translate }}</p>
@@ -27,7 +22,6 @@
         </div>
 
         } @else {
-        <!-- Grid items code stays the same... -->
         <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 py-8">
             @for (product of wishlistService.wishlist(); track product.id) {
             <app-product-card [product]="product"></app-product-card>

@@ -77,5 +77,10 @@
     "delete-all": "إزالة الكل",
     "clear-wishlist": "مسح قائمة الأمنيات",
     "clear-wishlist-message": "هل أنت متأكد من رغبتك في حذف جميع المنتجات من قائمة الأمنيات؟",
-    "wishlist-is-empty": "قائمة الأمنيات فارغة!"
+    "wishlist-is-empty": "قائمة الأمنيات فارغة!",
+    "cart-is-empty": "عربة التسوق فارغة!",
+    "start-shopping-now": "إبدأ التسوق الآن",
+    "shopping-cart": "عربة التسوق",
+    "clear-cart": "مسح عربة التسوق",
+    "clear-cart-message": "هل أنت متأكد من رغبتك في حذف جميع المنتجات من العربة؟"
 }

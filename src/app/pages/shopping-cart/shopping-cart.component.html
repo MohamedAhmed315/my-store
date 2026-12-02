@@ -1,0 +1,92 @@
+<div class="pt-36 px-4 pb-12 flex flex-col grow w-full">
+    <!-- Title row -->
+    <div class="flex justify-between">
+        <h1 class="text-2xl font-bold">{{ 'shopping-cart' | translate }}</h1>
+
+        @if (cartItems().length > 0) {
+        <button (click)="openModal()"
+            class="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/30 dark:text-red-400 dark:hover:bg-red-900/50 rounded-lg font-medium transition-colors cursor-pointer">
+            <i class="bi bi-trash text-lg"></i>
+            <span>{{ 'delete-all' | translate }}</span>
+        </button>
+        }
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-8">
+        
+        <!-- Cart List -->
+        <div class="container grow flex flex-col w-full col-span-3">
+            @if (cartItems().length === 0) {
+            <div class="grow grid place-items-center py-4">
+                <div class="text-center">
+                    <i class="bi bi-emoji-astonished text-5xl mb-4 text-gray-400 dark:text-gray-500 block"></i>
+                    <p class="text-lg text-gray-500">{{ 'cart-is-empty' | translate }}</p>
+                    <button routerLink="/categories"
+                        class="inline-flex items-center gap-2 px-8 py-3.5 mt-4 rounded-full border border-white/60 bg-primary text-white font-semibold text-base hover:hover:bg-secondary transition-colors duration-300 cursor-pointer dark:hover:bg-gray-600">
+                        {{ 'start-shopping-now' | translate }}
+                    </button>
+                </div>
+            </div>
+
+            } @else {
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-4">
+                @for (product of cartItems(); track product.id) {
+                <app-product-card [product]="product" [isCartView]="true"></app-product-card>
+                }
+            </div>
+            }
+
+            <!-- Clear Cart Modal -->
+            @if (isClearCartModalOpen()) {
+            <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity"
+                (click)="closeModal()">
+
+                <!-- Modal Content -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-sm w-full p-6 relative transform transition-all scale-100"
+                    (click)="$event.stopPropagation()">
+
+                    <!-- Icon -->
+                    <div
+                        class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 dark:bg-red-900/30 mb-4">
+                        <i class="bi bi-exclamation-triangle text-red-600 dark:text-red-400 text-2xl"></i>
+                    </div>
+
+                    <!-- Text -->
+                    <div class="text-center">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2 capitalize">
+                            {{ 'clear-cart' | translate }}
+                        </h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+                            {{ 'clear-cart-message' | translate }}
+                        </p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex gap-3 justify-center">
+                        <button (click)="closeModal()"
+                            class="px-4 py-2 w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition font-medium cursor-pointer">
+                            {{ 'cancel' | translate }}
+                        </button>
+                        <button (click)="confirmClearCart()"
+                            class="px-4 py-2 w-full bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-medium shadow-sm cursor-pointer">
+                            {{ 'delete-all' | translate }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Order Summary -->
+        <div class="summary col-span-1 relative lg:fixed inset-e-0">
+            <div>
+                total price
+                {{ totalPrice() | convertPrice: (currency$ | async) }}
+            </div>
+
+            <div>total count
+                {{ cartService.cartCount() }}
+            </div>
+        </div>
+    </div>
+</div>

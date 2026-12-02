@@ -1,5 +1,5 @@
 import { Injectable, signal, computed, inject, effect } from '@angular/core';
-import { Product } from '../models/product.model';
+import { CartItem, Product } from '../models/product.model';
 import { AuthenticationService } from './authentication.service';
 
 @Injectable({
@@ -8,7 +8,7 @@ import { AuthenticationService } from './authentication.service';
 export class WishlistService {
     private authService = inject(AuthenticationService);
 
-    private _wishlist = signal<Product[]>([]);
+    private _wishlist = signal<CartItem[]>([]);
     readonly wishlist = this._wishlist.asReadonly();
     readonly wishlistCount = computed(() => this._wishlist().length);
 
@@ -24,7 +24,7 @@ export class WishlistService {
         return this._wishlist().some(p => p.id === productId);
     }
 
-    toggleWishlist(product: Product) {
+    toggleWishlist(product: CartItem) {
         const current = this._wishlist();
         const exists = current.some(p => p.id === product.id);
 
@@ -56,7 +56,7 @@ export class WishlistService {
         return user ? `wishlist_user_${user.id}` : 'wishlist_guest';
     }
 
-    private loadFromStorage(key: string): Product[] {
+    private loadFromStorage(key: string): CartItem[] {
         try {
             const raw = localStorage.getItem(key);
             return raw ? JSON.parse(raw) : [];

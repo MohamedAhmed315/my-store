@@ -5,7 +5,7 @@ import { LanguageService } from '../../services/language-service.service';
 import { WishlistService } from '../../services/wishlist.service';
 import { AuthenticationService } from '../../services/authentication.service';
 import { Router } from '@angular/router';
-import { Product } from '../../models/product.model';
+import { CartItem, Product } from '../../models/product.model';
 
 @Component({
   imports: [TranslatePipe],
@@ -14,7 +14,7 @@ import { Product } from '../../models/product.model';
   templateUrl: './wishlist-icon.component.html',
 })
 export class WishlistIconComponent {
-  @Input() product: Product = {} as Product;
+  @Input() product: CartItem = {} as CartItem;
 
   wishlistService = inject(WishlistService);
   private languageService = inject(LanguageService);

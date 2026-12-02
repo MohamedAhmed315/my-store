@@ -12,7 +12,7 @@ import { ProductsService } from '../../services/products.service';
 import { Subscription } from 'rxjs';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
-import { Product } from '../../models/product.model';
+import { CartItem, Product } from '../../models/product.model';
 import Swiper from 'swiper';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -28,9 +28,9 @@ import { HeroBannerComponent } from '../../components/hero-banner/hero-banner.co
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChildren('swiperContainer') swiperContainers!: QueryList<ElementRef>;
 
-  productsList: Product[] = [];
-  smartphonesList: Product[] = [];
-  fragrancesList: Product[] = [];
+  productsList: CartItem[] = [];
+  smartphonesList: CartItem[] = [];
+  fragrancesList: CartItem[] = [];
   currentPage: number = 1;
   itemsPerPage: number = 12;
   currentLang: string = 'en';

@@ -12,11 +12,12 @@ import { signal } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { Product } from '../../models/product.model';
 import { WishlistIconComponent } from '../../components/wishlist-icon/wishlist-icon.component';
+import { AddToCartButtonComponent } from '../../components/add-to-cart-button/add-to-cart-button.component';
 
 @Component({
   selector: 'app-product-details',
   standalone: true,
-  imports: [AsyncPipe, ConvertPricePipe, TranslatePipe, CommonModule, WishlistIconComponent],
+  imports: [AsyncPipe, ConvertPricePipe, TranslatePipe, CommonModule, WishlistIconComponent, AddToCartButtonComponent],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.scss',
 })
@@ -69,23 +70,6 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
 
   toggle(section: string) {
     this.openAccordion.update((current) => (current === section ? null : section));
-  }
-
-  addToCart(product: Product) {
-    console.log(`Adding product ${product.title} to cart.`);
-    this.showSuccessToast(product.title);
-  }
-
-  showSuccessToast(productTitle: string) {
-    this.toastr.success(
-      this.currentLang === 'ar' ?
-        `المنتج ${productTitle} تمت إضافته إلى السلة بنجاح!` :
-        `Product ${productTitle} added to cart successfully!`, '',
-      {
-        timeOut: 3000,
-        positionClass: this.currentLang === 'ar' ? 'toast-top-right' : 'toast-top-left',
-        closeButton: true,
-      });
   }
 
   scrollToReviews(event: Event) {

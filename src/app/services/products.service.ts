@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { forkJoin, map, Observable, switchMap } from 'rxjs';
-import { Product, ProductListResponse } from '../models/product.model';
+import { CartItem, Product, ProductListResponse } from '../models/product.model';
 import { Category } from '../models/category.model';
 
 @Injectable({
@@ -43,8 +43,8 @@ export class ProductsService {
     );
   }
 
-  getProductById(id: string): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/products/${id}`);
+  getProductById(id: string): Observable<CartItem> {
+    return this.http.get<CartItem>(`${this.apiUrl}/products/${id}`);
   }
 
   getAllCategories(): Observable<Category[]> {

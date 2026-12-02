@@ -23,10 +23,6 @@ export class WishlistComponent {
     return this.languageService.lang();
   }
 
-  ngOnInit() {
-    console.log('Current Wishlist:', this.wishlistService.wishlist());
-  }
-
   openModal() {
     this.isClearWishlistModalOpen.set(true);
   }
