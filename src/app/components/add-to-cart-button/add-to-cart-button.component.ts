@@ -1,7 +1,7 @@
-import { Component, inject, Input, OnChanges } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ToastrService } from 'ngx-toastr';
-import { CartItem, Product } from '../../models/product.model';
+import { CartItem } from '../../models/product.model';
 import { LanguageService } from '../../services/language-service.service';
 import { CartService } from '../../services/cart.service';
 import { AuthenticationService } from '../../services/authentication.service';
