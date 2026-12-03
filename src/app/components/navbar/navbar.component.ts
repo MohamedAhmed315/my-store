@@ -9,6 +9,7 @@ import { LanguageService } from '../../services/language-service.service';
 import { ThemeChangeComponent } from '../theme-change/theme-change.component';
 import { AuthenticationService } from '../../services/authentication.service';
 import { ShoppingCartIconComponent } from '../shopping-cart-icon/shopping-cart-icon.component';
+import { OfferBarService } from '../../services/offer-bar.service';
 
 @Component({
   selector: 'app-navbar',
@@ -32,6 +33,8 @@ export class NavbarComponent {
   toastr = inject(ToastrService);
   private languageService = inject(LanguageService);
   private authService = inject(AuthenticationService);
+  offerBarService = inject(OfferBarService);
+  
   readonly isLoggedIn = this.authService.isLoggedIn;
   readonly currentUser = this.authService.currentUser;
 
@@ -47,7 +50,7 @@ export class NavbarComponent {
   clickoutside(event: Event) {
     if (!this.eRef.nativeElement.contains(event.target)) {
       this.isDropdownOpen = false;
-      this.isMobileMenuOpen = false; // Add this line
+      this.isMobileMenuOpen = false;
     }
   }
 

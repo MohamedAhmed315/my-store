@@ -82,5 +82,12 @@
     "start-shopping-now": "إبدأ التسوق الآن",
     "shopping-cart": "عربة التسوق",
     "clear-cart": "مسح عربة التسوق",
-    "clear-cart-message": "هل أنت متأكد من رغبتك في حذف جميع المنتجات من العربة؟"
+    "clear-cart-message": "هل أنت متأكد من رغبتك في حذف جميع المنتجات من العربة؟",
+    "items-count": "عدد الأصناف",
+    "price": "السعر",
+    "delivery-fees": "رسوم التوصيل",
+    "price-after-discount": "السعر بعد الخصم",
+    "total-savings": "إجمالي التوفير",
+    "total-order": "إجمالي الطلب",
+    "proceed-to-checkout": "تابع للدفع"
 }

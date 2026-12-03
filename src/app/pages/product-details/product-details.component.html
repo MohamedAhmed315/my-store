@@ -1,6 +1,6 @@
 @if (product$ | async; as product) {
 @let currency = currency$ | async;
-<div class="pt-36 px-4">
+<div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Product Images -->
         <div #swiperEl
@@ -124,7 +124,7 @@
 </div>
 
 <!-- Product reviews -->
-<div id="reviews" class="px-4 py-8">
+<div id="reviews" class="mt-8">
     <h1 class="text-2xl font-bold mb-4 capitalize">{{ 'product-reviews' | translate }}</h1>
     @for (review of product.reviews | slice:0:5; track review) {
     <div class="review-item mb-4 p-4 border border-gray-200 rounded-lg shadow-sm">

@@ -1,4 +1,4 @@
-<div class="pt-36 px-4 pb-12 flex flex-col grow w-full">
+<div class="flex flex-col grow w-full">
     <div class="container grow flex flex-col w-full">
         <!-- Title row -->
         <div class="flex justify-between">
@@ -22,7 +22,7 @@
         </div>
 
         } @else {
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 py-8">
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-8">
             @for (product of wishlistService.wishlist(); track product.id) {
             <app-product-card [product]="product"></app-product-card>
             }

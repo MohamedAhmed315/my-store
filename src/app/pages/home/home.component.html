@@ -5,7 +5,7 @@
   <div class="category-slider relative">
     <h1 class="text-4xl font-bold mb-4">{{ 'smartphones' | translate }}</h1>
 
-    <div #swiperContainer class="swiper swiper-container px-4 static!" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+    <div #swiperContainer class="swiper swiper-container py-4! static!" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
       <div class="swiper-wrapper">
         @for (product of smartphonesList; track product.id) {
         <div class="swiper-slide h-full" [class]="currentLang === 'ar' ? 'mr-0!' : 'ml-0!'">
@@ -21,7 +21,7 @@
 <div class="px-4 py-8">
   <div class="category-slider relative">
     <h1 class="text-4xl font-bold mb-4">{{ 'fragrances' | translate }}</h1>
-    <div class="swiper swiper-container px-4 static!" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+    <div class="swiper swiper-container py-4! static!" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
       <div class="swiper-wrapper">
         @for (product of fragrancesList; track product.id) {
         <div class="swiper-slide h-full" [class]="currentLang === 'ar' ? 'mr-0!' : 'ml-0!'">

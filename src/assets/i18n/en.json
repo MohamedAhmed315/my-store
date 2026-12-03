@@ -82,5 +82,13 @@
     "start-shopping-now": "Start shopping now",
     "shopping-cart": "Shopping Cart",
     "clear-cart": "clear shopping cart",
-    "clear-cart-message": "Are you sure you want to delete all products from the cart?"
+    "clear-cart-message": "Are you sure you want to delete all products from the cart?",
+    "items-count": "Items Count",
+    "price": "Price",
+    "delivery-fees": "Delivery Fees",
+    "discount": "Discount",
+    "price-after-discount": "Price After Discount",
+    "total-savings": "Total Savings",
+    "total-order": "Total order",
+    "proceed-to-checkout": "Proceed to Checkout"
 }

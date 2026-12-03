@@ -14,10 +14,20 @@ export class CartService {
         this.cartItems().reduce((count, item) => count + (Number(item.quantity) || 1), 0)
     );
 
-    readonly totalPrice = computed(() => {
+    readonly cartPrice = computed(() => {
         return this.cartItems().reduce(
             (total, product) => total + product.price * (Number(product.quantity) || 1), 0);
     });
+
+    readonly cartPriceAfterDiscount = computed(() =>
+        this.cartItems().reduce((total, product) => {
+            const discount = product.discountPercentage ?? 0;
+            const discountedPrice = product.price * (1 - discount / 100);
+            return total + discountedPrice * (Number(product.quantity) || 1);
+        }, 0)
+    );
+
+    readonly totalSavings = computed(() => this.cartPrice() - this.cartPriceAfterDiscount());
 
     toastr = inject(ToastrService);
     private languageService = inject(LanguageService);

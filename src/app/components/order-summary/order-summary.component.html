@@ -1,0 +1,65 @@
+<div
+    class="summary col-span-1 self-start md:sticky md:top-28 rounded-xl border border-gray-300 dark:border-gray-500 p-4">
+    <table class="w-full text-sm">
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-600">
+            <tr>
+                <th scope="row" class="py-2 text-start font-medium">
+                    {{ "items-count" | translate }}
+                </th>
+                <td class="py-2 text-end">
+                    {{ cartCount }}
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row" class="py-2 text-start font-medium">
+                    {{ "price" | translate }}
+                </th>
+                <td class="py-2 ltr:text-end" style="direction: ltr;">
+                    {{ cartPrice | convertPrice: (currency$ | async) }}
+                </td>
+            </tr>
+
+            <tr class="text-green-600 dark:text-green-400">
+                <th scope="row" class="py-2 text-start font-bold">
+                    {{ "total-savings" | translate }}
+                </th>
+                <td class="py-2 ltr:text-end font-bold" style="direction: ltr;">
+                    {{ totalSavings | convertPrice: (currency$ | async) }}
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row" class="py-2 text-start font-medium">
+                    {{ "price-after-discount" | translate }}
+                </th>
+                <td class="py-2 ltr:text-end" style="direction: ltr;">
+                    {{ cartPriceAfterDiscount | convertPrice: (currency$ | async) }}
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row" class="py-2 text-start font-medium">
+                    {{ "delivery-fees" | translate }}
+                </th>
+                <td class="py-2 ltr:text-end" style="direction: ltr;">
+                    {{ deliveryFees | convertPrice: (currency$ | async) }}
+                </td>
+            </tr>
+
+            <tr rowspan="2">
+                <th scope="row" class="py-2 text-start text-lg font-bold">
+                    {{ "total-order" | translate }}
+                </th>
+                <td class="py-2 ltr:text-end text-lg font-bold" style="direction: ltr;">
+                    {{ (cartPriceAfterDiscount + deliveryFees) | convertPrice: (currency$ | async) }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button type="button"
+        class="bg-primary w-full text-white transition duration-300 mt-4 py-2 px-4 rounded-lg hover:bg-secondary cursor-pointer">
+        {{ 'proceed-to-checkout' | translate }}
+    </button>
+</div>

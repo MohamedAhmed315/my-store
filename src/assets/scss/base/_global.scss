@@ -16,3 +16,27 @@
 .toast-success {
     @apply bg-[#00CC00];
 }
+
+.ribbon {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.ribbon {
+    --f: .5em;
+    --r: .8em;
+    width: 70px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 10px;
+    top: calc(-1*var(--f));
+    padding: .2em;
+    background: var(--primary-color);
+    border-left: var(--f) solid #0005;
+    border-bottom: var(--r) solid #0000;
+    clip-path: polygon(var(--f) 0, 100% 0, 100% calc(100% - var(--r)), calc(50% + var(--f)/2) 100%, var(--f) calc(100% - var(--r)), var(--f) var(--f), 0 var(--f));
+}

@@ -1,6 +1,7 @@
-import { Component, ElementRef, inject, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy, output } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
+import { OfferBarService } from '../../services/offer-bar.service';
 
 @Component({
   selector: 'app-top-offer-bar',
@@ -10,7 +11,7 @@ import { Subscription } from 'rxjs';
   styleUrl: './top-offer-bar.component.scss'
 })
 export class TopOfferBarComponent {
-
+  closed = output<void>();
   @Input() offerEndDate: Date = new Date('2026-12-31T23:59:59');
   @Input() offerMessageEN: string = '';
   @Input() offerMessageAR: string = '';
@@ -19,7 +20,7 @@ export class TopOfferBarComponent {
   minutes: number = 0;
   seconds: number = 0;
   private translate = inject(TranslateService);
-  private parentElement = inject(ElementRef<HTMLElement>);
+  offerBarService = inject(OfferBarService);
   private subscription = new Subscription();
   currentLang: string = 'en';
 
@@ -53,6 +54,6 @@ export class TopOfferBarComponent {
   }
 
   closeOfferBar() {
-    this.parentElement.nativeElement.remove();
+    this.offerBarService.close();
   }
 }

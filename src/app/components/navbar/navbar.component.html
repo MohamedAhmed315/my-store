@@ -2,7 +2,7 @@
   <app-top-offer-bar [offerEndDate]="offerEndDate" [offerMessageEN]="offerMessageEN"
     [offerMessageAR]="offerMessageAR"></app-top-offer-bar>
 
-  <div class="relative flex flex-wrap items-center justify-between mx-auto p-2 md:p-4">
+  <div class="relative flex flex-wrap items-center justify-between mx-auto p-2 md:p-4" [ngClass]="{ 'pt-14!': offerBarService.isOpen() }">
     <!-- Logo -->
     <a routerLink="/" (click)="closeMobileMenu()"
       class="flex gap-4 items-center space-x-3 rtl:space-x-reverse cursor-pointer">

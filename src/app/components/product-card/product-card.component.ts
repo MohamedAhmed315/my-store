@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
@@ -22,6 +22,9 @@ import { CartService } from '../../services/cart.service';
 export class ProductCardComponent {
   @Input({ required: true }) product!: CartItem;
   @Input() isCartView: boolean = false;
+
+  // Display rounded discount in the ribbon
+  discountRibbon = computed(() => Math.floor(this.product.discountPercentage ?? 0));
 
   toastr = inject(ToastrService);
   cart = inject(CartService);

@@ -1,16 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
 import { CartService } from '../../services/cart.service';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
-import { ConvertPricePipe } from '../../pipes/convert-price.pipe';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
-import { AsyncPipe } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { LanguageService } from '../../services/language-service.service';
+import { OrderSummaryComponent } from '../../components/order-summary/order-summary.component';
 
 @Component({
-  imports: [ProductCardComponent, ConvertPricePipe, AsyncPipe, TranslatePipe, RouterLink],
+  imports: [ProductCardComponent, TranslatePipe, RouterLink, OrderSummaryComponent],
   selector: 'app-shopping-cart',
   host: { class: 'flex flex-col flex-grow w-full' },
   styleUrl: './shopping-cart.component.scss',
@@ -24,10 +23,13 @@ export class ShoppingCartComponent {
   isClearCartModalOpen = signal(false);
 
   cartItems = this.cartService.publicCartItems;
-  totalPrice = this.cartService.totalPrice;
+  cartPrice = this.cartService.cartPrice;
+  cartPriceAfterDiscount = this.cartService.cartPriceAfterDiscount;
+  totalSavings = this.cartService.totalSavings;
   totalItemsCount = this.cartService.cartCount;
 
-
+  deliveryFees = 50;
+  discount = 100;
 
   get currentLang() {
     return this.languageService.lang();

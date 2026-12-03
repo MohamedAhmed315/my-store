@@ -41,7 +41,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   swiperConfig = {
     modules: [Navigation, Pagination, Autoplay],
     slidesPerView: 1,
-    spaceBetween: 30,
+    spaceBetween: 20,
     autoplay: {
       delay: 5000,
       disableOnInteraction: true,
@@ -52,10 +52,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       dynamicBullets: true,
     },
     breakpoints: {
-      640: { slidesPerView: 2, spaceBetween: 20 },
-      768: { slidesPerView: 3, spaceBetween: 30 },
-      1024: { slidesPerView: 3, spaceBetween: 40 },
-      1280: { slidesPerView: 5, spaceBetween: 20 }
+      640: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+      1024: { slidesPerView: 4 },
+      1280: { slidesPerView: 5 }
     }
   };
 

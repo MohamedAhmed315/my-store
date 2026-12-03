@@ -4,6 +4,7 @@ import { authGuard } from './guards/auth-guard';
 export const routes: Routes = [
     {
         path: '',
+        data: { noPadding: true },
         loadComponent: () => import('./pages/home/home.component').then((c) => c.HomeComponent)
     },
     {
