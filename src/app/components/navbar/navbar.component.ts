@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { CurrencyConverterService } from '../../services/currency-converter.service';
@@ -19,7 +20,7 @@ import { OfferBarService } from '../../services/offer-bar.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnDestroy {
   isDropdownOpen = false;
   isMobileMenuOpen = false;
   activeCurrency: string = 'usd';
@@ -30,28 +31,56 @@ export class NavbarComponent {
   private currencyConverter = inject(CurrencyConverterService);
   private eRef = inject(ElementRef);
   private translate = inject(TranslateService);
+  private document = inject(DOCUMENT);
   toastr = inject(ToastrService);
   private languageService = inject(LanguageService);
   private authService = inject(AuthenticationService);
   offerBarService = inject(OfferBarService);
-  
+
   readonly isLoggedIn = this.authService.isLoggedIn;
   readonly currentUser = this.authService.currentUser;
 
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
+    this.lockBodyScroll(this.isMobileMenuOpen);
   }
 
   closeMobileMenu() {
     this.isMobileMenuOpen = false;
+    this.lockBodyScroll(false);
+  }
+
+  // Prevent the page behind the offcanvas from scrolling
+  private lockBodyScroll(lock: boolean) {
+    this.document.body.classList.toggle('overflow-hidden', lock);
   }
 
   @HostListener('document:click', ['$event'])
   clickoutside(event: Event) {
     if (!this.eRef.nativeElement.contains(event.target)) {
       this.isDropdownOpen = false;
-      this.isMobileMenuOpen = false;
+      this.closeMobileMenu();
     }
+  }
+
+  // Close the offcanvas with the Escape key
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.isMobileMenuOpen) {
+      this.closeMobileMenu();
+    }
+  }
+
+  // If the window grows to desktop size, reset the offcanvas state
+  @HostListener('window:resize')
+  onResize() {
+    if (this.isMobileMenuOpen && window.innerWidth >= 768) {
+      this.closeMobileMenu();
+    }
+  }
+
+  ngOnDestroy() {
+    this.lockBodyScroll(false);
   }
 
   get currentLang() {

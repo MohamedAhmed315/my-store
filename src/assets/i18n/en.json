@@ -90,5 +90,20 @@
     "price-after-discount": "Price After Discount",
     "total-savings": "Total Savings",
     "total-order": "Total order",
-    "proceed-to-checkout": "Proceed to Checkout"
+    "proceed-to-checkout": "Proceed to Checkout",
+    "sign-up-title": "Create your account",
+    "first-name": "First name",
+    "last-name": "Last name",
+    "email": "Email",
+    "confirm-password": "Confirm password",
+    "sign-up": "Sign up",
+    "have-account": "Already have an account?",
+    "login-here": "Login here",
+    "accept-terms": "I accept the",
+    "terms-and-conditions": "Terms and Conditions",
+    "username-required": "Username is required",
+    "email-invalid": "Please enter a valid email address",
+    "password-min-length": "Password must be at least 6 characters",
+    "passwords-do-not-match": "Passwords do not match",
+    "confirm": "Confirm"
 }

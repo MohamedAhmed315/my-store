@@ -1,5 +1,11 @@
 @use "bootstrap-icons/font/bootstrap-icons";
 
+html {
+    &:has(.modal-popup) {
+        overflow: hidden;
+    }
+}
+
 // Pagination styles
 .ngx-pagination {
     display: flex;

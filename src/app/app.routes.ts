@@ -24,6 +24,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/auth/auth.component').then((c) => c.AuthComponent)
     },
     {
+        path: 'sign-up',
+        loadComponent: () => import('./pages/sign-up/sign-up.component').then((c) => c.SignUpComponent)
+    },
+    {
         path: 'profile',
         loadComponent: () => import('./pages/profile/profile.component').then((c) => c.ProfileComponent), canActivate: [authGuard]
     },

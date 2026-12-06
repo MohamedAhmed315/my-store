@@ -22,7 +22,7 @@
         </div>
 
         } @else {
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-8">
             @for (product of wishlistService.wishlist(); track product.id) {
             <app-product-card [product]="product"></app-product-card>
             }
@@ -32,7 +32,7 @@
 
    <!-- Clear Wishlist Modal -->
     @if (isClearWishlistModalOpen()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity"
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity modal-popup"
         (click)="closeModal()">
 
         <!-- Modal Content -->

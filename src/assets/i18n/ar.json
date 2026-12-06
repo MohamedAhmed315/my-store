@@ -89,5 +89,20 @@
     "price-after-discount": "السعر بعد الخصم",
     "total-savings": "إجمالي التوفير",
     "total-order": "إجمالي الطلب",
-    "proceed-to-checkout": "تابع للدفع"
+    "proceed-to-checkout": "تابع للدفع",
+    "sign-up-title": "إنشاء حساب جديد",
+    "first-name": "الاسم الأول",
+    "last-name": "اسم العائلة",
+    "email": "البريد الإلكتروني",
+    "confirm-password": "تأكيد كلمة المرور",
+    "sign-up": "إنشاء حساب",
+    "have-account": "لديك حساب بالفعل؟",
+    "login-here": "سجّل الدخول من هنا",
+    "accept-terms": "أوافق على",
+    "terms-and-conditions": "الشروط والأحكام",
+    "username-required": "اسم المستخدم مطلوب",
+    "email-invalid": "يرجى إدخال بريد إلكتروني صالح",
+    "password-min-length": "يجب ألا تقل كلمة المرور عن 6 أحرف",
+    "passwords-do-not-match": "كلمتا المرور غير متطابقتين",
+    "confirm": "تأكيد"
 }
