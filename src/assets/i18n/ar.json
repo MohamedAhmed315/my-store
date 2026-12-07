@@ -104,5 +104,10 @@
     "email-invalid": "يرجى إدخال بريد إلكتروني صالح",
     "password-min-length": "يجب ألا تقل كلمة المرور عن 6 أحرف",
     "passwords-do-not-match": "كلمتا المرور غير متطابقتين",
-    "confirm": "تأكيد"
+    "confirm": "تأكيد",
+    "sort-by": "ترتيب حسب",
+    "sort-name-asc": "الاسم (أ - ي)",
+    "sort-name-desc": "الاسم (ي - أ)",
+    "sort-count-desc": "الأكثر عناصر",
+    "sort-count-asc": "الأقل عناصر"
 }

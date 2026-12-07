@@ -27,6 +27,8 @@ export class NavbarComponent implements OnDestroy {
   offerEndDate: Date = new Date('2027-12-31T23:59:59');
   offerMessageEN: string = 'Get 20% off on all products!';
   offerMessageAR: string = 'احصل على خصم 20% على جميع المنتجات!';
+  isResizing = false;
+  private resizeTimer?: ReturnType<typeof setTimeout>;
 
   private currencyConverter = inject(CurrencyConverterService);
   private eRef = inject(ElementRef);
@@ -74,12 +76,17 @@ export class NavbarComponent implements OnDestroy {
   // If the window grows to desktop size, reset the offcanvas state
   @HostListener('window:resize')
   onResize() {
+    this.isResizing = true;
+    clearTimeout(this.resizeTimer);
+    this.resizeTimer = setTimeout(() => (this.isResizing = false), 150);
+
     if (this.isMobileMenuOpen && window.innerWidth >= 768) {
       this.closeMobileMenu();
     }
   }
 
   ngOnDestroy() {
+    clearTimeout(this.resizeTimer);
     this.lockBodyScroll(false);
   }
 

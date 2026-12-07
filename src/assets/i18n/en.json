@@ -105,5 +105,10 @@
     "email-invalid": "Please enter a valid email address",
     "password-min-length": "Password must be at least 6 characters",
     "passwords-do-not-match": "Passwords do not match",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "sort-by": "Sort by",
+    "sort-name-asc": "Name (A-Z)",
+    "sort-name-desc": "Name (Z-A)",
+    "sort-count-desc": "Most items",
+    "sort-count-asc": "Fewest items"
 }
