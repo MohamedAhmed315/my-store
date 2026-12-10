@@ -13,10 +13,10 @@
     </div>
 
     <div class="py-8 relative"
-        [class]="cartItems().length > 0 ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6' : ''">
+        [class]="cartItems().length > 0 ? 'grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-0 md:gap-4' : 'flex justify-center'">
 
         <!-- Cart List -->
-        <div class="container grow flex flex-col w-full col-span-3">
+        <div class="container grow w-full md:col-span-2 lg:col-span-3">
             @if (cartItems().length === 0) {
             <div class="grow grid place-items-center py-4">
                 <div class="text-center">
@@ -30,7 +30,7 @@
             </div>
 
             } @else {
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-8 gap-x-4">
                 @for (product of cartItems(); track product.id) {
                 <app-product-card [product]="product" [isCartView]="true"></app-product-card>
                 }
@@ -80,10 +80,11 @@
 
         <!-- Order Summary -->
         @if (cartItems().length > 0) {
-        <app-order-summary [cartCount]="totalItemsCount()" [cartPrice]="cartPrice()"
-            [cartPriceAfterDiscount]="cartPriceAfterDiscount()" [totalSavings]="totalSavings()">
-        </app-order-summary>
+        <div class="mt-6 md:mt-0">
+            <app-order-summary [cartCount]="totalItemsCount()" [cartPrice]="cartPrice()"
+                [cartPriceAfterDiscount]="cartPriceAfterDiscount()" [totalSavings]="totalSavings()">
+            </app-order-summary>
+        </div>
         }
-
     </div>
 </div>

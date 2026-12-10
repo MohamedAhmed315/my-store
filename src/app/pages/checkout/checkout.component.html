@@ -1,0 +1,81 @@
+<div class="flex flex-col grow w-full">
+    <div class="flex items-center gap-2 mb-2">
+        <a [routerLink]="['/cart']"
+            class="hover:underline flex items-center gap-2 text-sm md:text-normal font-semibold text-primary dark:text-primary-dark">
+            <i class="bi bi-arrow-left text-lg md:text-2xl rtl:rotate-180 "></i>
+            {{ 'back-to-cart' | translate }}
+        </a>
+    </div>
+
+    <h1 class="text-2xl font-bold">
+        {{ "checkout" | translate }}
+    </h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 mt-6 gap-4">
+        <div class="lg:col-span-2 mb-4">
+            <!-- Checkout Form -->
+            <form [formGroup]="form" (ngSubmit)="submit()" novalidate
+                class="mx-auto w-full max-w-lg space-y-6 text-slate-900">
+                @for (group of groups; track group.title) {
+                <fieldset class="grid gap-3 sm:grid-cols-2">
+                    <legend class="mb-2 text-base font-bold">{{ group.title | translate }}</legend>
+                    @for (field of group.fields; track field.name) {
+                    <label class="block text-sm relative" [class.sm:col-span-2]="!field.half">
+                        {{ field.label | translate }}
+                        <input [formControlName]="field.name" [type]="field.type ?? 'text'"
+                            [attr.autocomplete]="field.autocomplete"
+                            class="mt-1 block w-full rounded-md border border-slate-300  px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 aria-invalid:border-red-600"
+                            [ngClass]="field.disabled ? 'bg-gray-200' : 'bg-white'"
+                            [class.rtl:text-end]="field.name=='phone'"
+                            [attr.aria-invalid]="invalid(field.name)" />
+                        @if (invalid(field.name)) {
+                        <span class="mt-1 block text-red-700">{{ field.error | translate}}</span>
+                        }
+                        @if (field.disabled) {
+                        <span (click)="enableField(field)" class="text-blue-500 cursor-pointer absolute top-8.5 inset-e-3">
+                            {{ "edit" | translate }}
+                        </span>
+                        }
+                    </label>
+                    }
+                </fieldset>
+                }
+                <button type="submit" class="w-full rounded-md bg-blue-600 py-3 font-bold text-white hover:bg-blue-700">
+                    {{ "confirm-payment" | translate}}
+                </button>
+            </form>
+        </div>
+
+        <!-- Order items & Summary -->
+        <div class="w-full mb-4">
+            @for (product of cartItems(); track product.id) {
+            <div class="flex items-center mb-2 gap-2">
+                <a [routerLink]="['/product', product.id]"
+                    class="rounded-xl border border-gray-300 dark:border-gray-500">
+                    <img [src]="product.thumbnail" [alt]="product.title"
+                        class="w-20 hover:scale-120 transition-transform duration-300" width="80" height="80"
+                        loading="lazy">
+                </a>
+
+                <div>
+                    <p>{{ product.title }} x {{ product.quantity || 1 }}</p>
+                    <p>
+                        {{ (product.price - (product.price * math.floor(product.discountPercentage) / 100 )) *
+                        (product.quantity || 1) | convertPrice: (currency$ | async) }}
+                    </p>
+                </div>
+            </div>
+            }
+
+            <div class="mt-4">
+                <app-order-summary [cartCount]="totalItemsCount()" [cartPrice]="cartPrice()"
+                    [cartPriceAfterDiscount]="cartPriceAfterDiscount()" [totalSavings]="totalSavings()"
+                    [isCheckoutView]="true">
+                </app-order-summary>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>

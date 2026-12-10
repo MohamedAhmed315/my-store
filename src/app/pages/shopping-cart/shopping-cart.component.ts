@@ -17,7 +17,6 @@ import { OrderSummaryComponent } from '../../components/order-summary/order-summ
 })
 export class ShoppingCartComponent {
   private cartService = inject(CartService);
-  currency$ = inject(CurrencyConverterService).state$;
   toastr = inject(ToastrService);
   private languageService = inject(LanguageService);
   isClearCartModalOpen = signal(false);

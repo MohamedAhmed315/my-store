@@ -58,8 +58,11 @@
         </tbody>
     </table>
 
-    <button type="button"
+    @if(!isCheckoutView) {
+    <button type="button" routerLink="/checkout"
         class="bg-primary w-full text-white transition duration-300 mt-4 py-2 px-4 rounded-lg hover:bg-secondary cursor-pointer">
         {{ 'proceed-to-checkout' | translate }}
     </button>
+    }
+
 </div>

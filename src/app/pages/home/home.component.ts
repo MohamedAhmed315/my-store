@@ -55,7 +55,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       640: { slidesPerView: 2 },
       768: { slidesPerView: 3 },
       1024: { slidesPerView: 4 },
-      1280: { slidesPerView: 5 }
+      1280: { slidesPerView: 6 }
     }
   };
 
