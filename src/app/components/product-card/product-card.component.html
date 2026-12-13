@@ -2,7 +2,7 @@
   class="product-card bg-gray-100 p-4 border border-gray-300 rounded-xl shadow-lg capitalize flex flex-col dark:bg-gray-700 dark:border-gray-600 dark:text-white relative">
 
   <!-- Discount Ribbon -->
-  @if (discountRibbon() > 0) {
+  @if (discountRibbon() >= 1) {
   <div class="ribbon">-{{ discountRibbon() }}%</div>
   }
 
@@ -54,14 +54,14 @@
 
       <div class="price flex gap-2">
         <!-- Price Before -->
-        <span [class]="product.discountPercentage ? 'line-through' : 'font-bold'">
+        <span [class]="product.discountPercentage > 1 ? 'line-through' : 'font-bold'">
           {{ product.price | convertPrice: (currency$ | async) }}
         </span>
 
         <!-- Price After -->
-        @if (discountRibbon() > 0) {
+        @if (product.discountPercentage > 1) {
         <span class="font-bold">
-          {{ (product.price - (product.price * discountRibbon() / 100 )) | convertPrice: (currency$ | async)
+          {{ (product.price - (product.price * product.discountPercentage / 100 )) | convertPrice: (currency$ | async)
           }}
         </span>
         }

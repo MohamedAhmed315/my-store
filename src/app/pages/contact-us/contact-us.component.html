@@ -1,0 +1,102 @@
+<div class="min-h-screen bg-white lg:px-4">
+    <div class="mx-auto grid max-w-5xl overflow-hidden border border-primary rounded-2xl bg-white md:grid-cols-5">
+
+        <section class="bg-primary p-8 text-white sm:p-12 md:col-span-2">
+            <h1 class="text-4xl font-semibold tracking-tight">{{ "contactUs" | translate }}</h1>
+            <p class="mt-4 text-teal-100">
+                {{ "contact-us-message" | translate }}
+            </p>
+
+            <dl class="mt-10 space-y-6">
+                @for (item of details; track item.label) {
+                <div class="border-l-2 border-amber-400 pl-4">
+                    <div class="text-sm text-teal-300">{{ item.label | translate }}</div>
+                    <div class="mt-1">
+                        @if (item.href) {
+                        <a [href]="item.href"
+                            class="underline hover:underline focus-visible:outline-2 focus-visible:outline-amber-400"
+                            [attr.dir]="item.label === 'phone' ? 'ltr' : null">
+                            {{ item.value }}
+                        </a>
+                        } @else {
+                        @if (item.label == "phone") {
+                        <span style="direction: ltr;"> {{ item.value }}</span>
+
+                        } @else {
+                        <span>{{ item.value }}</span>
+                        }
+                        }
+                    </div>
+                </div>
+                }
+            </dl>
+        </section>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="space-y-5 p-6 sm:p-12 md:col-span-3">
+            @for (field of fields; track field.key) {
+            <div>
+                <label [for]="field.key" class="block text-sm font-medium text-slate-800">
+                    {{ field.label | translate }}</label>
+                <input [id]="field.key" [type]="field.type" [formControlName]="field.key"
+                    [attr.autocomplete]="field.autocomplete" [attr.aria-invalid]="invalid(field.key)"
+                    [attr.aria-describedby]="invalid(field.key) ? field.key + '-error' : null"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-invalid:border-red-600" />
+                @if (invalid(field.key)) {
+                <p [id]="field.key + '-error'" class="mt-1 text-sm text-red-700">{{ field.error | translate}}</p>
+                }
+            </div>
+            }
+
+            <div>
+                <label for="message" class="block text-sm font-medium text-slate-800">
+                    {{ 'message' | translate }}
+                </label>
+                <textarea id="message" rows="5" formControlName="message" [attr.aria-invalid]="invalid('message')"
+                    [attr.aria-describedby]="invalid('message') ? 'message-error' : null"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/30 aria-invalid:border-red-600"></textarea>
+                @if (invalid('message')) {
+                <p id="message-error" class="mt-1 text-sm text-red-700">
+                    {{ "message-error" | translate }}
+                </p>
+                }
+            </div>
+
+            <button type="submit" [disabled]="status() === 'sending'"
+                class="w-full rounded-lg bg-amber-400 px-6 py-3 font-semibold text-teal-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-900 disabled:cursor-wait disabled:opacity-60 sm:w-auto">
+                {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+            </button>
+
+            <div aria-live="polite">
+                @if (status() === 'sent') {
+                <p class="rounded-lg bg-teal-50 p-4 text-teal-900">
+                    {{ 'message-sent' | translate }}
+                </p>
+                } @else if (status() === 'failed') {
+                <p class="rounded-lg bg-red-50 p-4 text-red-800">
+                    {{ 'message-not-sent' | translate }}
+                </p>
+                }
+            </div>
+        </form>
+    </div>
+
+    <!-- FAQ -->
+    <section aria-labelledby="faq-title" class="mx-auto max-w-3xl md:px-4 pt-12">
+        <h2 id="faq-title" class="text-3xl font-semibold text-teal-950">{{ 'faq.title' | translate }}</h2>
+
+        <div class="mt-6 divide-y divide-slate-200 border rounded-xl md:px-4 border-slate-200">
+            @for (item of items; track item) {
+            <details name="faq"
+                class="group [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-hidden details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-300 open:details-content:h-auto motion-reduce:details-content:transition-none">
+                <summary
+                    class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-medium text-slate-900 focus-visible:outline-2 focus-visible:outline-teal-700 [&::-webkit-details-marker]:hidden">
+                    {{ 'faq.' + item + '.question' | translate }}
+                    <span aria-hidden="true"
+                        class="text-2xl text-teal-700 transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <p class="px-4 pb-4 text-slate-600">{{ 'faq.' + item + '.answer' | translate }}</p>
+            </details>
+            }
+        </div>
+    </section>
+</div>

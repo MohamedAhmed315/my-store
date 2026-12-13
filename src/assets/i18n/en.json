@@ -127,7 +127,7 @@
     "cvc": "CVC",
     "pay": "Pay",
     "email-error": "Enter a valid email.",
-    "phone-error":"Enter a valid phone number.",
+    "phone-error": "Enter a valid phone number.",
     "name-error": "Enter your name.",
     "address-error": "Enter your address.",
     "city-error": "Enter your city.",
@@ -137,5 +137,33 @@
     "expiry-error": "Enter a future date as MM/YY.",
     "cvc-error": "Enter 3 digits.",
     "edit": "Edit",
-    "confirm-payment": "Confirm Payment"
+    "confirm-payment": "Confirm Payment",
+    "subject": "Subject",
+    "message": "Message",
+    "subject-error": "Enter a subject.",
+    "message-error": "Write at least 10 characters.",
+    "message-sent": "Message sent",
+    "message-not-sent": "Message not sent",
+    "contact-us-message": "Send us a message and we'll reply within one business day",
+    "office": "Office",
+    "working-hours": "Working Hours",
+    "faq": {
+        "title": "Frequently asked questions",
+        "response": {
+            "question": "How soon will you reply?",
+            "answer": "We usually reply within one business day."
+        },
+        "hours": {
+            "question": "What are your working hours?",
+            "answer": "Monday to Friday, 9:00 to 17:00."
+        },
+        "visit": {
+            "question": "Can I visit your office?",
+            "answer": "Yes. Please contact us first to arrange a time."
+        },
+        "support": {
+            "question": "How do I get support?",
+            "answer": "Send the form on this page or email us."
+        }
+    }
 }

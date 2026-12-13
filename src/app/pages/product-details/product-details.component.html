@@ -1,5 +1,4 @@
 @if (product$ | async; as product) {
-@let currency = currency$ | async;
 <div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Product Images -->
@@ -50,7 +49,24 @@
                 </a>
             </div>
             <div class="flex items-center gap-4 mb-2">
-                <p class="text-lg">{{ product.price | convertPrice: currency }}</p>
+                <!-- <p class="text-lg">{{ product.price | convertPrice: currency }}</p> -->
+
+                <div class="price flex gap-2">
+                    <!-- Price Before -->
+                    <span [class]="product.discountPercentage > 1 ? 'line-through' : 'font-bold'">
+                        {{ product.price | convertPrice: (currency$ | async) }}
+                    </span>
+
+                    <!-- Price After -->
+                    @if (product.discountPercentage > 1) {
+                    <span class="font-bold">
+                        {{ (product.price - (product.price * product.discountPercentage / 100 )) | convertPrice: (currency$ |
+                        async)
+                        }}
+                    </span>
+                    }
+                </div>
+
                 @if (product.availabilityStatus == 'Low Stock') {
                 <span class="text-red-500 font-bold animate-bounce ">
                     {{ 'only' | translate }} {{ product.stock }} {{ 'left' | translate }}
@@ -117,7 +133,7 @@
             </div>
 
             <div class="mt-4 w-full lg:w-1/2">
-               <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
+                <app-add-to-cart-button [product]="product"></app-add-to-cart-button>
             </div>
         </div>
     </div>
