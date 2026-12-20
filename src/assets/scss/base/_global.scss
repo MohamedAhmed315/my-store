@@ -46,3 +46,7 @@ html {
     border-bottom: var(--r) solid #0000;
     clip-path: polygon(var(--f) 0, 100% 0, 100% calc(100% - var(--r)), calc(50% + var(--f)/2) 100%, var(--f) calc(100% - var(--r)), var(--f) var(--f), 0 var(--f));
 }
+
+app-product-card {
+    width: 100%;
+}

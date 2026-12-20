@@ -275,5 +275,30 @@
             "TITLE": "اتصل بنا",
             "TEXT": "هل لديك أسئلة حول هذه الشروط؟ راسلنا على"
         }
-    }
+    },
+    "free_shipping": "شحن مجاني",
+    "free_shipping_desc": "على الطلبات المؤهلة",
+    "secure_payment": "دفع آمن",
+    "secure_payment_desc": "بيانات الدفع الخاصة بك محمية",
+    "easy_returns": "إرجاع سهل",
+    "easy_returns_desc": "يمكنك إرجاع المنتجات خلال 30 يومًا",
+    "support_247": "دعم على مدار الساعة",
+    "support_247_desc": "نحن هنا متى احتجت إلينا",
+    "shop_by_category": "تسوّق حسب الفئة",
+    "view_all": "عرض الكل",
+    "laptops": "أجهزة اللابتوب",
+    "skincare": "العناية بالبشرة",
+    "kitchen-accessories": "أدوات المطبخ",
+    "groceries": "البقالة",
+    "furniture": "الأثاث",
+    "top_rated": "الأعلى تقييمًا",
+    "promo_title": "عروض خاصة على منتجات مختارة",
+    "promo_text": "اكتشف عروضًا رائعة في أشهر فئاتنا.",
+    "promo_button": "تسوّق الآن",
+    "newsletter_title": "ابقَ على اطلاع",
+    "newsletter_text": "اشترك لتصلك أحدث المنتجات والعروض الحصرية.",
+    "newsletter_placeholder": "أدخل بريدك الإلكتروني",
+    "newsletter_button": "اشتراك",
+    "newsletter_success": "شكرًا لاشتراكك!",
+    "newsletter_error": "يرجى إدخال بريد إلكتروني صحيح."
 }

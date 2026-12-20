@@ -276,5 +276,30 @@
             "TITLE": "Contact us",
             "TEXT": "Questions about these terms? Email us at"
         }
-    }
+    },
+    "free_shipping": "Free Shipping",
+    "free_shipping_desc": "On qualifying orders",
+    "secure_payment": "Secure Payment",
+    "secure_payment_desc": "Your payment details are protected",
+    "easy_returns": "Easy Returns",
+    "easy_returns_desc": "Return items within 30 days",
+    "support_247": "24/7 Support",
+    "support_247_desc": "We’re here whenever you need us",
+    "shop_by_category": "Shop by Category",
+    "view_all": "View all",
+    "laptops": "Laptops",
+    "skincare": "Skincare",
+    "kitchen-accessories": "Kitchen Accessories",
+    "groceries": "Groceries",
+    "furniture": "Furniture",
+    "top_rated": "Top Rated",
+    "promo_title": "Special offers on selected items",
+    "promo_text": "Discover great deals across our most popular categories.",
+    "promo_button": "Shop now",
+    "newsletter_title": "Stay in the loop",
+    "newsletter_text": "Subscribe for new arrivals and exclusive offers.",
+    "newsletter_placeholder": "Enter your email",
+    "newsletter_button": "Subscribe",
+    "newsletter_success": "Thanks for subscribing!",
+    "newsletter_error": "Please enter a valid email address."
 }
