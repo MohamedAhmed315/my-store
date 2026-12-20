@@ -165,5 +165,116 @@
             "question": "How do I get support?",
             "answer": "Send the form on this page or email us."
         }
+    },
+    "COMMON": {
+        "LAST_UPDATED": "Last updated: December 20, 2026"
+    },
+    "PRIVACY": {
+        "TITLE": "Privacy Policy",
+        "INTRO": {
+            "TITLE": "Introduction",
+            "TEXT": "This policy explains what information we collect when you use our website or app, how we use it, and the choices you have. By using our service, you agree to the practices described here."
+        },
+        "COLLECT": {
+            "TITLE": "Information we collect",
+            "LEAD": "We may collect the following:",
+            "GIVEN_LABEL": "Information you give us:",
+            "GIVEN_TEXT": "such as your name and email address when you create an account or contact us.",
+            "USAGE_LABEL": "Usage information:",
+            "USAGE_TEXT": "such as pages visited, features used, and time spent on the service.",
+            "DEVICE_LABEL": "Device information:",
+            "DEVICE_TEXT": "such as browser type, operating system, and IP address."
+        },
+        "USE": {
+            "TITLE": "How we use your information",
+            "ITEM_1": "To provide, maintain, and improve the service",
+            "ITEM_2": "To respond to your questions and support requests",
+            "ITEM_3": "To send important updates about your account",
+            "ITEM_4": "To detect and prevent fraud or misuse"
+        },
+        "COOKIES": {
+            "TITLE": "Cookies",
+            "TEXT": "We use cookies and similar technologies to keep you signed in, remember your preferences, and understand how the service is used. You can disable cookies in your browser settings, though some features may stop working."
+        },
+        "SHARING": {
+            "TITLE": "Sharing your information",
+            "TEXT": "We do not sell your personal information. We share it only with service providers who help us run the service, when required by law, or with your consent."
+        },
+        "RETENTION": {
+            "TITLE": "Data retention and security",
+            "TEXT": "We keep your information only as long as needed for the purposes above and use reasonable safeguards to protect it. No method of transmission or storage is completely secure, so we cannot guarantee absolute security."
+        },
+        "RIGHTS": {
+            "TITLE": "Your rights",
+            "TEXT": "You can request access to, correction of, or deletion of your personal information at any time by contacting us."
+        },
+        "CHILDREN": {
+            "TITLE": "Children’s privacy",
+            "TEXT": "Our service is not directed to children under 13, and we do not knowingly collect their personal information."
+        },
+        "CHANGES": {
+            "TITLE": "Changes to this policy",
+            "TEXT": "We may update this policy from time to time. When we do, we will change the “Last updated” date above."
+        },
+        "CONTACT": {
+            "TITLE": "Contact us",
+            "TEXT": "Questions about this policy? Email us at"
+        }
+    },
+    "TERMS": {
+        "TITLE": "Terms of Service",
+        "ACCEPTANCE": {
+            "TITLE": "Acceptance of terms",
+            "TEXT": "By accessing or using our website or app, you agree to these terms. If you do not agree, please do not use the service."
+        },
+        "ELIGIBILITY": {
+            "TITLE": "Eligibility",
+            "TEXT": "You must be at least 13 years old to use the service. If you are under the age of majority where you live, you need permission from a parent or guardian."
+        },
+        "ACCOUNT": {
+            "TITLE": "Your account",
+            "TEXT": "You are responsible for keeping your login details secure and for all activity under your account. Tell us right away if you suspect unauthorized access."
+        },
+        "USE": {
+            "TITLE": "Acceptable use",
+            "LEAD": "When using the service, you agree not to:",
+            "ITEM_1": "Break any applicable law or regulation",
+            "ITEM_2": "Upload harmful, abusive, or infringing content",
+            "ITEM_3": "Attempt to gain unauthorized access to our systems or other users’ accounts",
+            "ITEM_4": "Interfere with or disrupt the service, including by scraping or overloading it",
+            "ITEM_5": "Impersonate another person or misrepresent your affiliation"
+        },
+        "CONTENT": {
+            "TITLE": "Your content",
+            "TEXT": "You keep ownership of the content you submit. By submitting it, you give us a limited license to host, display, and process it as needed to run the service. You are responsible for making sure you have the right to share it."
+        },
+        "IP": {
+            "TITLE": "Our content and intellectual property",
+            "TEXT": "The service, including its design, text, graphics, and software, belongs to us or our licensors and is protected by intellectual property laws. You may not copy, modify, or distribute it without our written permission."
+        },
+        "TERMINATION": {
+            "TITLE": "Termination",
+            "TEXT": "We may suspend or end your access at any time if you break these terms or misuse the service. You can stop using the service at any time."
+        },
+        "WARRANTIES": {
+            "TITLE": "Disclaimer of warranties",
+            "TEXT": "The service is provided “as is” and “as available,” without warranties of any kind. We do not guarantee that it will be uninterrupted, secure, or free of errors."
+        },
+        "LIABILITY": {
+            "TITLE": "Limitation of liability",
+            "TEXT": "To the fullest extent permitted by law, we are not liable for any indirect, incidental, or consequential damages arising from your use of the service."
+        },
+        "CHANGES": {
+            "TITLE": "Changes to these terms",
+            "TEXT": "We may update these terms from time to time. When we do, we will change the “Last updated” date above. Continuing to use the service after changes means you accept the new terms."
+        },
+        "LAW": {
+            "TITLE": "Governing law",
+            "TEXT": "These terms are governed by the laws of [your country or state], without regard to conflict of law rules."
+        },
+        "CONTACT": {
+            "TITLE": "Contact us",
+            "TEXT": "Questions about these terms? Email us at"
+        }
     }
 }
