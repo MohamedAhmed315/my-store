@@ -3,13 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MainSettingsModel } from '../models/settings.model';
 
-function createDefaultSettings(): MainSettingsModel {
+function createDefaultSettings(): Required<MainSettingsModel> {
     return {
         primaryColor: '#724c9c',
         secondaryColor: '#4a5565',
         siteName: 'My Store',
         favicon: "favicon.ico",
-        siteLogo: "/assets/images/icons/logo.svg"
+        siteLogo: "/assets/images/icons/logo.svg",
+        heroBanner: "/assets/images/hero-banner.webp"
     };
 }
 
@@ -68,13 +69,28 @@ export class SettingsService {
         }
     }
 
+    setHeroBanner(imgUrl: string) {
+        this.mainSettings.heroBanner = imgUrl;
+        this.setLocalStorage();
+
+        const bannerImg = document.getElementById('hero-banner') as HTMLImageElement;
+        if (bannerImg) {
+            bannerImg.src = imgUrl;
+        }
+    }
+
     setLocalStorage() {
         localStorage.setItem('mainSettings', JSON.stringify(this.mainSettings));
     }
 
     resetSettings() {
-        this.mainSettings = createDefaultSettings();
+        const defaults = createDefaultSettings();
+        this.mainSettings = defaults;
+
         this.setColorTheme();
+        this.setFavicon(defaults.favicon);
+        this.setSiteLogo(defaults.siteLogo);
+        this.setHeroBanner(defaults.heroBanner);
         localStorage.removeItem('mainSettings');
     }
 }

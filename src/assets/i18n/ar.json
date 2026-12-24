@@ -308,5 +308,6 @@
     "primary-color": "اللون الأساسي",
     "secondary-color": "اللون الثانوي",
     "site-icon": "أيقونة الموقع (Favicon)",
-    "site-logo": "لوجو الموقع"
+    "site-logo": "لوجو الموقع",
+    "hero-banner": "البانر الرئيسي"
 }

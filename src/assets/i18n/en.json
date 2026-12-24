@@ -308,5 +308,6 @@
     "primary-color": "Primary Color",
     "secondary-color": "Secondary Color",
     "site-icon": "Site Icon (Favicon)",
-    "site-logo": "Site Logo"
+    "site-logo": "Site Logo",
+    "hero-banner": "Hero Banner"
 }

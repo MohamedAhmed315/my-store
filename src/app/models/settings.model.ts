@@ -4,4 +4,5 @@ export interface MainSettingsModel {
     secondaryColor: string;
     favicon?: string;
     siteLogo?: string;
+    heroBanner? : string;
 }

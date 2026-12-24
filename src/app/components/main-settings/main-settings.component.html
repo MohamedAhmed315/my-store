@@ -65,9 +65,17 @@
             class="block w-full p-2 text-sm text-gray-500 dark:text-gray-300 border  rounded-lg cursor-pointer transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary
            file:me-3 file:py-2 file:px-3 file:border-0 file:rounded-md file:bg-primary file:text-white file:text-sm file:font-medium file:cursor-pointer hover:file:opacity-90">
 
+        <!-- Hero Banner Image -->
+        <label for="heroBannerInput" class="block mb-2 mt-3 font-medium text-gray-900 dark:text-white">
+            {{ 'hero-banner' | translate }}
+        </label>
+        <input id="heroBannerInput" #heroBannerInput type="file" accept="image/*"
+            class="block w-full p-2 text-sm text-gray-500 dark:text-gray-300 border  rounded-lg cursor-pointer transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary
+           file:me-3 file:py-2 file:px-3 file:border-0 file:rounded-md file:bg-primary file:text-white file:text-sm file:font-medium file:cursor-pointer hover:file:opacity-90">
+
         <div class="flex items-center justify-center gap-2 mt-6">
             <button
-                (click)="submitSettings(siteNameInput.value, primaryColorInput.value, secondaryColorInput.value, faviconInput?.files?.[0], logoInput?.files?.[0])"
+                (click)="submitSettings(siteNameInput.value, primaryColorInput.value, secondaryColorInput.value, faviconInput?.files?.[0], logoInput?.files?.[0], heroBannerInput?.files?.[0])"
                 class="w-1/2 bg-primary rounded-lg py-2 text-white hover:bg-secondary cursor-pointer transition">
                 {{ 'confirm' | translate }}
             </button>

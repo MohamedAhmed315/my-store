@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { RouterModule } from '@angular/router'; 
+import { RouterModule } from '@angular/router';
+import { SettingsService } from '../../services/settings.service';
 
 @Component({
   imports: [TranslatePipe, RouterModule],
@@ -9,4 +10,5 @@ import { RouterModule } from '@angular/router';
   templateUrl: './hero-banner.component.html',
 })
 export class HeroBannerComponent {
+  public settings = inject(SettingsService)
 }

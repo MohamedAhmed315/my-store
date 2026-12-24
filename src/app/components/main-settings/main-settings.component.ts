@@ -50,7 +50,7 @@ export class MainSettingsComponent {
     }
   }
 
-  submitSettings(siteName: string, primaryColor: string, secondaryColor: string, faviconFile?: File, logoFile?: File) {
+  submitSettings(siteName: string, primaryColor: string, secondaryColor: string, faviconFile?: File, logoFile?: File, heroBanner?: File) {
     this.settings.mainSettings.primaryColor = primaryColor;
     this.settings.mainSettings.secondaryColor = secondaryColor;
 
@@ -73,6 +73,15 @@ export class MainSettingsComponent {
         this.settings.setSiteLogo(logoUrl);
       };
       reader.readAsDataURL(logoFile);
+    }
+
+    if (heroBanner) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const imgUrl = e.target?.result as string;
+        this.settings.setHeroBanner(imgUrl);
+      };
+      reader.readAsDataURL(heroBanner);
     }
   }
 
