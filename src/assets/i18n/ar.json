@@ -86,6 +86,7 @@
     "items-count": "عدد الأصناف",
     "price": "السعر",
     "delivery-fees": "رسوم التوصيل",
+    "discount": "الخصم",
     "price-after-discount": "السعر بعد الخصم",
     "total-savings": "إجمالي التوفير",
     "total-order": "إجمالي الطلب",
@@ -300,5 +301,12 @@
     "newsletter_placeholder": "أدخل بريدك الإلكتروني",
     "newsletter_button": "اشتراك",
     "newsletter_success": "شكرًا لاشتراكك!",
-    "newsletter_error": "يرجى إدخال بريد إلكتروني صحيح."
+    "newsletter_error": "يرجى إدخال بريد إلكتروني صحيح.",
+    "change-settings": "تغيير الإعدادات",
+    "reset": "إعادة تعيين",
+    "site-name": "اسم الموقع",
+    "primary-color": "اللون الأساسي",
+    "secondary-color": "اللون الثانوي",
+    "site-icon": "أيقونة الموقع (Favicon)",
+    "site-logo": "لوجو الموقع"
 }

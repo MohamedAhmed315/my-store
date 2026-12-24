@@ -8,8 +8,10 @@
     <!-- Logo -->
     <a routerLink="/" (click)="closeMobileMenu()"
       class="flex gap-4 items-center space-x-3 rtl:space-x-reverse cursor-pointer">
-      <img src="/assets/images/icons/logo.svg" class="h-7 mx-0" alt="Logo" />
-      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap dark:text-white">My Store</span>
+      <img [src]="settings.mainSettings.siteLogo || '/assets/images/icons/logo.svg'" class="h-7 mx-0" alt="Logo" />
+      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap dark:text-white">
+        {{ settings.mainSettings.siteName }}
+      </span>
     </a>
 
     <!-- Hamburger Button (Mobile Only) -->
@@ -37,7 +39,9 @@
 
       <!-- Offcanvas Header (Mobile Only) -->
       <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-600 md:hidden">
-        <span class="text-lg font-semibold text-gray-900 dark:text-white">My Store</span>
+        <span class="text-lg font-semibold text-gray-900 dark:text-white">
+           {{ settings.mainSettings.siteName }}
+        </span>
         <button (click)="closeMobileMenu()" type="button"
           class="inline-flex items-center justify-center w-9 h-9 text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
           <span class="sr-only">Close menu</span>

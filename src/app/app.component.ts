@@ -8,10 +8,11 @@ import { CommonModule } from '@angular/common';
 import { OfferBarService } from './services/offer-bar.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
+import { MainSettingsComponent } from './components/main-settings/main-settings.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, FooterComponent, BackToTopComponent, CommonModule],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent, BackToTopComponent, CommonModule, MainSettingsComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'

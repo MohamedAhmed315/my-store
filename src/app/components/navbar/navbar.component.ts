@@ -11,6 +11,7 @@ import { ThemeChangeComponent } from '../theme-change/theme-change.component';
 import { AuthenticationService } from '../../services/authentication.service';
 import { ShoppingCartIconComponent } from '../shopping-cart-icon/shopping-cart-icon.component';
 import { OfferBarService } from '../../services/offer-bar.service';
+import { SettingsService } from '../../services/settings.service';
 
 @Component({
   selector: 'app-navbar',
@@ -38,6 +39,7 @@ export class NavbarComponent implements OnDestroy {
   private languageService = inject(LanguageService);
   private authService = inject(AuthenticationService);
   offerBarService = inject(OfferBarService);
+  public settings = inject(SettingsService)
 
   readonly isLoggedIn = this.authService.isLoggedIn;
   readonly currentUser = this.authService.currentUser;

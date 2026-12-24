@@ -1,0 +1,83 @@
+<div (click)="toggleSettingsPanel()" type="button" [attr.aria-expanded]="isSettingsPanelOpen"
+    aria-controls="SettingsPanel"
+    class="fixed top-1/4 inset-e-2 bg-white rounded-[50%] border w-10 h-10 flex items-center justify-center z-10 cursor-pointer">
+    <i class="bi bi-gear text-2xl z-10 relative flex dark:text-black bg-white hover:scale-110 duration-300"></i>
+</div>
+
+<!-- Backdrop (Mobile Only) -->
+<div (click)="closeSettingsPanel()" aria-hidden="true"
+    class="fixed inset-0 z-30 bg-black/50 transition-[opacity,visibility] duration-300 ease-in-out motion-reduce:transition-none"
+    [ngClass]="isSettingsPanelOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'">
+</div>
+
+<div id="SettingsPanel" class="fixed top-0 bottom-0 inset-e-0 z-40 w-72 max-w-[80%] overflow-y-auto bg-white dark:bg-gray-700 shadow-xl rounded-s-xl
+         transition-[translate,visibility] duration-300 ease-in-out motion-reduce:transition-none"
+    [ngClass]="[isSettingsPanelOpen ? 'translate-x-0 visible' : 'ltr:translate-x-full rtl:-translate-x-full invisible', isResizing ? 'transition-none!' : '' ]">
+
+    <!-- Offcanvas Header (Mobile Only) -->
+    <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-600">
+        <span class="text-lg font-semibold text-gray-900 dark:text-white">
+            {{ 'change-settings' | translate }}
+        </span>
+        <button (click)="closeSettingsPanel()" type="button"
+            class="inline-flex items-center justify-center w-9 h-9 text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+            <span class="sr-only">Close menu</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Settings -->
+    <div class="p-4">
+        <!-- Site Name -->
+        <p class="mb-2">{{ 'site-name' | translate }}</p>
+        <input #siteNameInput type="text" class="mb-3 p-2 border hover:border-gray-400 rounded-lg w-full h-12"
+            [value]="settings.mainSettings.siteName">
+
+        <!-- Site Colors -->
+        <div class="flex justify-between gap-4">
+            <div class="w-1/2">
+                <p class="mb-2">{{ 'primary-color' | translate }}</p>
+                <input #primaryColorInput class="mb-3 p-2 border hover:border-gray-400 rounded-lg w-full h-12"
+                    type="color" [value]="settings.mainSettings.primaryColor">
+            </div>
+            <div class="w-1/2">
+                <p class="mb-2">{{ 'secondary-color' | translate }}</p>
+                <input #secondaryColorInput class="mb-3 p-2 border hover:border-gray-400 rounded-lg w-full h-12"
+                    type="color" [value]="settings.mainSettings.secondaryColor">
+            </div>
+        </div>
+
+        <!-- Site Icon -->
+        <label for="faviconInput" class="block mb-2 font-medium text-gray-900 dark:text-white">
+            {{ 'site-icon' | translate }}
+        </label>
+        <input id="faviconInput" #faviconInput type="file" accept="image/*"
+            class="block w-full p-2 text-sm text-gray-500 dark:text-gray-300 border rounded-lg cursor-pointer transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary
+           file:me-3 file:py-2 file:px-3 file:border-0 file:rounded-md file:bg-primary file:text-white file:text-sm file:font-medium file:cursor-pointer hover:file:opacity-90">
+
+        <!-- Site Logo -->
+        <label for="logoInput" class="block mb-2 mt-3 font-medium text-gray-900 dark:text-white">
+            {{ 'site-logo' | translate }}
+        </label>
+        <input id="logoInput" #logoInput type="file" accept="image/*"
+            class="block w-full p-2 text-sm text-gray-500 dark:text-gray-300 border  rounded-lg cursor-pointer transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary
+           file:me-3 file:py-2 file:px-3 file:border-0 file:rounded-md file:bg-primary file:text-white file:text-sm file:font-medium file:cursor-pointer hover:file:opacity-90">
+
+        <div class="flex items-center justify-center gap-2 mt-6">
+            <button
+                (click)="submitSettings(siteNameInput.value, primaryColorInput.value, secondaryColorInput.value, faviconInput?.files?.[0], logoInput?.files?.[0])"
+                class="w-1/2 bg-primary rounded-lg py-2 text-white hover:bg-secondary cursor-pointer transition">
+                {{ 'confirm' | translate }}
+            </button>
+
+            <button (click)="resetSettings(siteNameInput)"
+                class="w-1/2 bg-red-600 hover:bg-red-700 cursor-pointer transition rounded-lg py-2 text-white">
+                {{ 'reset' | translate }}
+            </button>
+        </div>
+
+    </div>
+
+</div>
